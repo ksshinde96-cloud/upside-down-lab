@@ -1,397 +1,301 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Upside Down R&D Engineer • Interactive Bio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Welcome to Komal&apos;s Fun Verse — R&amp;D Engineer</title>
   <style>
-    /* =====================================================================
-       1. DESIGN TOKENS & THEME VARIABLES (NOX DEFAULT / LUMOS LIGHT MODE)
-       ===================================================================== */
     :root {
-      --bg-primary: #07090f;
-      --bg-secondary: #0f1422;
-      --surface: rgba(18, 24, 41, 0.82);
-      --surface-hover: rgba(28, 37, 62, 0.94);
-      --border: rgba(148, 163, 184, 0.2);
-      --text-primary: #f8fafc;
-      --text-secondary: #cbd5e1;
-      --text-muted: #94a3b8;
+      /* Default initial palette: Lumos on a rich black background */
+      --bg: #070a12;
+      --surface: rgba(16, 22, 36, 0.88);
+      --surface-hover: rgba(25, 34, 54, 0.96);
+      --border: rgba(255, 255, 255, 0.14);
+      --text: #f5f7ff;
+      --muted: #a6b1cc;
       --accent: #38bdf8;
       --accent-2: #a855f7;
-      --accent-glow: rgba(56, 189, 248, 0.22);
-      --realm-overlay-bg: radial-gradient(circle at 50% 20%, rgba(56, 189, 248, 0.08), transparent 65%);
-      --realm-grid-opacity: 0;
-      --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.42);
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.5);
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
 
-    body.lumos-mode {
-      --bg-primary: #f4f7fb;
-      --bg-secondary: #e6eef8;
-      --surface: rgba(255, 255, 255, 0.88);
-      --surface-hover: rgba(255, 255, 255, 0.98);
-      --border: rgba(15, 23, 42, 0.14);
-      --text-primary: #0f172a;
-      --text-secondary: #334155;
-      --text-muted: #64748b;
-      --accent: #0284c7;
+    /* Toggled white mode (Nox toggle state) */
+    html.nox {
+      --bg: #ffffff;
+      --surface: rgba(255, 255, 255, 0.96);
+      --surface-hover: rgba(248, 250, 252, 1);
+      --border: rgba(15, 23, 42, 0.15);
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #2563eb;
       --accent-2: #7c3aed;
-      --accent-glow: rgba(2, 132, 199, 0.16);
-      --shadow-card: 0 10px 26px rgba(15, 23, 42, 0.08);
+      --shadow: 0 12px 28px rgba(15, 23, 42, 0.1);
     }
 
-    /* =====================================================================
-       2. DYNAMIC REALM ATMOSPHERES
-       ===================================================================== */
+    /* Active Realm Palette Accents */
     body.realm-spidey {
-      --bg-primary: #0b0611;
-      --bg-secondary: #1b0718;
-      --surface: rgba(25, 10, 26, 0.84);
-      --surface-hover: rgba(42, 14, 38, 0.95);
+      --bg: #0c0609;
+      --surface: rgba(24, 10, 17, 0.9);
+      --surface-hover: rgba(38, 14, 26, 0.97);
       --border: rgba(244, 63, 94, 0.36);
+      --text: #fff1f2;
+      --muted: #fda4af;
       --accent: #f43f5e;
-      --accent-2: #3b82f6;
-      --accent-glow: rgba(244, 63, 94, 0.28);
-      --realm-overlay-bg:
-        radial-gradient(circle at 18% 15%, rgba(239, 68, 68, 0.28), transparent 48%),
-        radial-gradient(circle at 84% 22%, rgba(37, 99, 235, 0.26), transparent 52%),
-        linear-gradient(180deg, rgba(14, 5, 18, 0.55), rgba(8, 12, 28, 0.88));
-      --realm-grid-opacity: 0.26;
+      --accent-2: #e11d48;
     }
 
     body.realm-hp {
-      --bg-primary: #050d16;
-      --bg-secondary: #081e24;
-      --surface: rgba(9, 25, 35, 0.84);
-      --surface-hover: rgba(13, 38, 50, 0.95);
-      --border: rgba(52, 211, 153, 0.34);
-      --accent: #fbbf24;
-      --accent-2: #10b981;
-      --accent-glow: rgba(251, 191, 36, 0.24);
-      --realm-overlay-bg:
-        radial-gradient(circle at 25% 18%, rgba(16, 185, 129, 0.24), transparent 50%),
-        radial-gradient(circle at 78% 16%, rgba(251, 191, 36, 0.18), transparent 46%),
-        linear-gradient(180deg, rgba(5, 13, 25, 0.6), rgba(4, 22, 24, 0.9));
+      --bg: #06101c;
+      --surface: rgba(10, 22, 38, 0.9);
+      --surface-hover: rgba(16, 34, 56, 0.97);
+      --border: rgba(250, 204, 21, 0.35);
+      --text: #fefce8;
+      --muted: #cbd5e1;
+      --accent: #facc15;
+      --accent-2: #38bdf8;
     }
 
-    body.realm-upside {
-      --bg-primary: #090306;
-      --bg-secondary: #1d050c;
-      --surface: rgba(26, 7, 13, 0.85);
-      --surface-hover: rgba(43, 10, 20, 0.96);
+    body.realm-ud {
+      --bg: #090307;
+      --surface: rgba(24, 7, 14, 0.9);
+      --surface-hover: rgba(38, 10, 22, 0.97);
       --border: rgba(225, 29, 72, 0.42);
-      --accent: #ef4444;
-      --accent-2: #991b1b;
-      --accent-glow: rgba(239, 68, 68, 0.32);
-      --realm-overlay-bg:
-        radial-gradient(circle at 50% 15%, rgba(220, 38, 38, 0.28), transparent 55%),
-        radial-gradient(circle at 50% 88%, rgba(127, 29, 29, 0.38), transparent 65%),
-        linear-gradient(180deg, rgba(12, 3, 7, 0.62), rgba(24, 4, 10, 0.92));
+      --text: #ffe4e6;
+      --muted: #fda4af;
+      --accent: #f43f5e;
+      --accent-2: #a855f7;
     }
 
-    @keyframes upsideFlicker {
-      0%, 100% { filter: brightness(1) contrast(1.02); }
-      46% { filter: brightness(1) contrast(1.02); }
-      47% { filter: brightness(0.84) contrast(1.16); }
-      48% { filter: brightness(1.08) contrast(1.06); }
-      79% { filter: brightness(1) contrast(1.02); }
-      80% { filter: brightness(0.9) contrast(1.12); }
-      81% { filter: brightness(1) contrast(1.02); }
+    body.realm-toon {
+      --bg: #140b19;
+      --surface: rgba(34, 18, 43, 0.9);
+      --surface-hover: rgba(49, 25, 61, 0.97);
+      --border: rgba(244, 114, 182, 0.38);
+      --text: #fdf2f8;
+      --muted: #f9a8d4;
+      --accent: #ec4899;
+      --accent-2: #f59e0b;
     }
 
-    body.realm-upside .app-shell {
-      animation: upsideFlicker 6.5s infinite;
-    }
-
-    /* =====================================================================
-       3. RESET & BASE LAYOUT
-       ===================================================================== */
-    *, *::before, *::after {
+    *,
+    *::before,
+    *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
     }
 
-    html {
-      scroll-behavior: smooth;
-    }
-
+    html,
     body {
-      min-height: 100vh;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
-      background: linear-gradient(160deg, var(--bg-primary), var(--bg-secondary));
-      color: var(--text-primary);
+      min-height: 100%;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
       line-height: 1.5;
       overflow-x: hidden;
-      transition: background 0.4s ease, color 0.3s ease;
-      -webkit-tap-highlight-color: transparent;
+      transition: background-color 0.35s ease, color 0.3s ease;
     }
 
-    /* Decorative background & animation layers ALWAYS ignore pointer events */
-    .bg-atmosphere,
-    .spidey-web-bg,
-    .realm-particles,
-    .actor-layer,
-    .web-svg-layer {
+    /* Foreground Non-Interactive Animation Canvases */
+    #web-canvas {
       position: fixed;
       inset: 0;
-      width: 100%;
-      height: 100%;
+      width: 100vw;
+      height: 100dvh;
+      z-index: 25;
       pointer-events: none;
-      user-select: none;
     }
 
-    .bg-atmosphere {
-      z-index: 0;
-      background: var(--realm-overlay-bg);
-      transition: background 0.45s ease;
+    #creature-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100dvh;
+      z-index: 35;
+      pointer-events: none;
     }
 
-    .spidey-web-bg {
-      z-index: 1;
-      opacity: var(--realm-grid-opacity);
-      transition: opacity 0.45s ease;
-      background-image:
-        radial-gradient(circle at 50% 0%, transparent 0 110px, rgba(248, 250, 252, 0.22) 111px 112px, transparent 113px 220px, rgba(248, 250, 252, 0.16) 221px 222px, transparent 223px 340px, rgba(248, 250, 252, 0.12) 341px 342px, transparent 343px),
-        repeating-conic-gradient(from -90deg at 50% 0%, rgba(248, 250, 252, 0.16) 0deg 1deg, transparent 1deg 22.5deg);
-    }
-
-    .realm-particles {
-      z-index: 2;
-      overflow: hidden;
-    }
-
-    .web-svg-layer {
-      z-index: 4;
-      overflow: visible;
-    }
-
-    .actor-layer {
-      z-index: 5;
-      overflow: hidden;
-    }
-
-    /* =====================================================================
-       4. APP SHELL, TOP BAR & HERO
-       ===================================================================== */
+    /* Main Bio Shell */
     .app-shell {
       position: relative;
       z-index: 10;
-      width: 100%;
-      max-width: 780px;
+      max-width: 860px;
       margin: 0 auto;
-      padding: 16px 16px 64px;
+      padding: 20px 16px calc(116px + env(safe-area-inset-bottom));
     }
 
-    .top-bar {
-      position: sticky;
-      top: 10px;
-      z-index: 30;
+    /* Top Bar (#top-bar) */
+    #top-bar {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 10px 14px;
-      border-radius: 18px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      box-shadow: var(--shadow-card);
-    }
-
-    .realm-status {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--text-secondary);
-    }
-
-    .status-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 12px var(--accent);
-      flex-shrink: 0;
-    }
-
-    .top-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
+      justify-content: flex-end;
+      margin-bottom: 18px;
     }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 8px;
       min-height: 40px;
-      padding: 8px 14px;
-      border-radius: 12px;
+      padding: 9px 15px;
+      border-radius: 999px;
       border: 1px solid var(--border);
-      background: var(--surface-hover);
-      color: var(--text-primary);
-      font-size: 0.85rem;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.88rem;
       font-weight: 600;
       cursor: pointer;
-      transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      backdrop-filter: blur(12px);
+      transition: transform 0.14s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     .btn:hover {
       transform: translateY(-1px);
+      background: var(--surface-hover);
       border-color: var(--accent);
-      box-shadow: 0 4px 16px var(--accent-glow);
     }
 
     .btn:active {
       transform: scale(0.97);
     }
 
-    .btn-accent {
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #ffffff;
-      border-color: transparent;
+    .btn:focus-visible,
+    .card:focus-visible,
+    .sprint-target:focus-visible,
+    .toast-close:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
     }
 
-    .btn-danger-soft {
-      border-color: rgba(244, 63, 94, 0.45);
-      background: rgba(244, 63, 94, 0.15);
+    .btn[aria-pressed="true"] {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 28%, transparent);
     }
 
-    .hero-card {
-      margin-top: 18px;
-      padding: 24px 20px;
-      border-radius: 24px;
+    .status-chip {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+    }
+
+    html.nox .status-chip {
+      background: rgba(15, 23, 42, 0.06);
+    }
+
+    /* Hero Card (#hero-card) */
+    #hero-card {
       background: var(--surface);
       border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px 20px;
+      box-shadow: var(--shadow);
       backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      box-shadow: var(--shadow-card);
+      margin-bottom: 22px;
     }
 
-    .motto-line {
-      display: inline-block;
-      font-size: 0.92rem;
+    #hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 700;
       font-style: italic;
-      font-weight: 600;
-      color: var(--accent);
-      margin-bottom: 8px;
-      letter-spacing: 0.01em;
+      letter-spacing: 0.02em;
+      color: #38bdf8;
+      background: color-mix(in srgb, #38bdf8 16%, transparent);
+      border: 1px solid color-mix(in srgb, #38bdf8 45%, var(--border));
+      border-radius: 999px;
+      padding: 5px 13px;
+      margin-bottom: 12px;
+    }
+
+    html.nox #hero-kicker {
+      color: #2563eb;
+      background: color-mix(in srgb, #2563eb 14%, transparent);
+      border: 1px solid color-mix(in srgb, #2563eb 42%, var(--border));
     }
 
     .hero-title {
-      font-size: clamp(1.7rem, 5vw, 2.45rem);
-      line-height: 1.15;
+      font-size: clamp(1.65rem, 4.6vw, 2.35rem);
       font-weight: 800;
-      letter-spacing: -0.02em;
-      margin-bottom: 10px;
+      line-height: 1.15;
+      margin-bottom: 6px;
     }
 
     .hero-subtitle {
-      font-size: 0.98rem;
-      color: var(--text-secondary);
-      max-width: 66ch;
+      font-family: var(--font-mono);
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 10px;
     }
 
-    .tag-row {
+    .hero-bio {
+      font-size: 0.94rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+      max-width: 70ch;
+    }
+
+    .hero-actions {
       display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 16px;
-    }
-
-    .tag {
-      display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      background: rgba(148, 163, 184, 0.12);
-      border: 1px solid var(--border);
-      color: var(--text-primary);
+      justify-content: flex-start;
     }
 
-    /* =====================================================================
-       5. SECTION HEADINGS & INTERACTIVE LOADOUT GRID
-       ===================================================================== */
-    .section-block {
-      margin-top: 24px;
-    }
-
+    /* Realm Cards Grid */
     .section-header {
       display: flex;
-      align-items: baseline;
+      align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 12px;
-      padding: 0 4px;
+      margin: 24px 0 12px;
     }
 
     .section-title {
-      font-size: 1.1rem;
+      font-size: 1.14rem;
       font-weight: 700;
     }
 
-    .section-hint {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-    }
-
-    .loadout-grid {
+    .grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 14px;
     }
 
-    @media (min-width: 640px) {
-      .loadout-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 14px;
-      }
-    }
-
-    .interest-card {
-      position: relative;
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+      cursor: pointer;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 10px;
-      min-height: 136px;
-      padding: 16px;
-      border-radius: 20px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      box-shadow: var(--shadow-card);
-      text-align: left;
-      color: var(--text-primary);
-      cursor: pointer;
-      transition: transform 0.18s ease, background-color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+      gap: 12px;
+      transition: transform 0.16s ease, border-color 0.2s ease, background-color 0.2s ease;
     }
 
-    .interest-card:hover {
-      transform: translateY(-3px);
+    .card:hover {
+      transform: translateY(-2px);
       background: var(--surface-hover);
       border-color: var(--accent);
-      box-shadow: 0 14px 30px var(--accent-glow);
     }
 
-    .interest-card:active {
-      transform: scale(0.98);
-    }
-
-    .interest-card.is-active {
+    .card[aria-pressed="true"] {
       border-color: var(--accent);
-      box-shadow: 0 0 0 2px var(--accent-glow), var(--shadow-card);
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 28%, transparent), var(--shadow);
     }
 
     .card-top {
@@ -399,1602 +303,2166 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+      margin-bottom: 8px;
     }
 
     .card-emoji {
-      font-size: 1.65rem;
+      font-size: 1.5rem;
       line-height: 1;
     }
 
-    .card-badge {
-      font-size: 0.7rem;
+    .tag-pill {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
       font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      padding: 4px 8px;
+      padding: 3px 9px;
       border-radius: 999px;
-      background: rgba(148, 163, 184, 0.14);
-      color: var(--text-secondary);
+      background: color-mix(in srgb, var(--accent) 16%, transparent);
+      border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--border));
+      color: var(--text);
     }
 
-    .card-name {
-      font-size: 1rem;
+    .card-title {
+      font-size: 1.05rem;
       font-weight: 700;
+      margin-bottom: 6px;
     }
 
     .card-desc {
-      font-size: 0.82rem;
-      color: var(--text-secondary);
+      font-size: 0.88rem;
+      color: var(--muted);
     }
 
-    /* =====================================================================
-       6. MUSIC SYNTH PANEL & TOM & JERRY DODGE ZONE
-       ===================================================================== */
-    .panel-card {
-      margin-top: 14px;
-      padding: 18px;
-      border-radius: 22px;
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .btn-sm {
+      min-height: 36px;
+      padding: 6px 12px;
+      font-size: 0.8rem;
+    }
+
+    /* 20-Second Tap Sprint Mini-Game Panel */
+    .sprint-panel {
       background: var(--surface);
       border: 1px solid var(--border);
-      backdrop-filter: blur(14px);
-      box-shadow: var(--shadow-card);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
     }
 
-    .panel-head {
+    .sprint-hud {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
     }
 
-    .panel-title {
-      font-size: 1rem;
-      font-weight: 700;
-    }
-
-    .synth-pads {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    .pad-btn {
-      min-height: 46px;
-      padding: 8px;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      background: rgba(148, 163, 184, 0.1);
-      color: var(--text-primary);
-      font-size: 0.82rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: transform 0.12s ease, background-color 0.18s ease, border-color 0.18s ease;
-    }
-
-    .pad-btn:hover {
-      border-color: var(--accent);
-      background: rgba(56, 189, 248, 0.18);
-    }
-
-    .pad-btn:active {
-      transform: scale(0.95);
-    }
-
-    .chase-arena {
-      position: relative;
-      margin-top: 12px;
-      height: 118px;
-      border-radius: 16px;
-      border: 1px dashed var(--border);
-      background: rgba(15, 23, 42, 0.25);
-      overflow: hidden;
-    }
-
-    .chase-caption {
-      position: absolute;
-      left: 12px;
-      top: 10px;
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      pointer-events: none;
-    }
-
-    .dodge-jerry-btn {
-      position: absolute;
-      left: 55%;
-      top: 46px;
-      transform: translate(-50%, -50%);
-      min-height: 42px;
-      padding: 8px 14px;
-      border-radius: 999px;
-      border: 1px solid rgba(251, 191, 36, 0.55);
-      background: linear-gradient(135deg, #f59e0b, #ea580c);
-      color: #ffffff;
-      font-size: 0.84rem;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 8px 20px rgba(245, 158, 11, 0.3);
-      transition: left 0.18s ease-out, top 0.18s ease-out, transform 0.12s ease;
-    }
-
-    /* =====================================================================
-       7. 20-SECOND MULTIVERSE TAP MINI-GAME
-       ===================================================================== */
-    .game-hud {
+    .sprint-stats {
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
       gap: 10px;
-      margin-bottom: 12px;
     }
 
-    .hud-stats {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .stat-pill {
-      padding: 6px 12px;
-      border-radius: 12px;
-      font-size: 0.86rem;
-      font-weight: 700;
-      background: rgba(148, 163, 184, 0.12);
-      border: 1px solid var(--border);
-    }
-
-    .game-stage {
+    .sprint-arena {
       position: relative;
       height: 220px;
-      border-radius: 18px;
-      border: 1px solid var(--border);
-      background: radial-gradient(circle at 50% 50%, var(--accent-glow), rgba(15, 23, 42, 0.32));
+      border-radius: var(--radius-md);
+      border: 1px dashed var(--border);
+      background: rgba(0, 0, 0, 0.24);
       overflow: hidden;
+      touch-action: manipulation;
     }
 
-    .target-badge {
+    html.nox .sprint-arena {
+      background: rgba(15, 23, 42, 0.04);
+    }
+
+    .sprint-target {
       position: absolute;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      min-height: 44px;
+      min-height: 40px;
       padding: 8px 14px;
       border-radius: 999px;
       border: 1px solid rgba(255, 255, 255, 0.25);
       background: var(--surface-hover);
-      color: var(--text-primary);
-      font-size: 0.88rem;
+      color: var(--text);
+      font-size: 0.86rem;
       font-weight: 700;
       cursor: pointer;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
-      transform: translate(-50%, -50%);
-      transition: transform 0.12s ease, background-color 0.15s ease;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.34);
+      transition: transform 0.12s ease;
     }
 
-    .target-badge:hover {
-      transform: translate(-50%, -50%) scale(1.07);
-      border-color: var(--accent);
+    .sprint-target:hover {
+      transform: scale(1.06);
     }
 
-    .target-badge:active {
-      transform: translate(-50%, -50%) scale(0.92);
+    /* Full-Screen World Portal (#world-portal) */
+    #world-portal {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 22px 16px 26px;
+      overflow: hidden;
     }
 
-    /* =====================================================================
-       8. PARTICLES & FOOTER ACTION
-       ===================================================================== */
-    .particle-dot {
+    #world-portal.open {
+      display: flex;
+    }
+
+    .portal-backdrop {
       position: absolute;
-      border-radius: 50%;
+      inset: 0;
       pointer-events: none;
     }
 
-    .footer-bar {
-      margin-top: 28px;
+    body.realm-hp .portal-backdrop {
+      background:
+        radial-gradient(circle at 50% 20%, rgba(250, 204, 21, 0.24), transparent 48%),
+        radial-gradient(circle at 80% 72%, rgba(56, 189, 248, 0.22), transparent 56%),
+        linear-gradient(180deg, rgba(5, 13, 25, 0.94), rgba(11, 25, 45, 0.97));
+    }
+
+    body.realm-ud .portal-backdrop {
+      background:
+        radial-gradient(circle at 55% 32%, rgba(225, 29, 72, 0.34), transparent 50%),
+        radial-gradient(circle at 22% 76%, rgba(168, 85, 247, 0.26), transparent 56%),
+        linear-gradient(180deg, rgba(10, 3, 7, 0.95), rgba(26, 6, 15, 0.98));
+    }
+
+    body.realm-toon .portal-backdrop {
+      background:
+        radial-gradient(circle at 30% 25%, rgba(236, 72, 153, 0.28), transparent 50%),
+        radial-gradient(circle at 75% 75%, rgba(245, 158, 11, 0.24), transparent 52%),
+        linear-gradient(180deg, rgba(20, 10, 26, 0.94), rgba(38, 16, 48, 0.97));
+    }
+
+    .portal-banner {
+      position: relative;
+      z-index: 2;
+      width: min(760px, 100%);
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(16px);
       display: flex;
-      flex-direction: column;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 10px;
-      text-align: center;
+      justify-content: space-between;
+      gap: 14px;
     }
 
-    .footer-note {
-      font-size: 0.82rem;
-      color: var(--text-muted);
+    .portal-banner-copy {
+      flex: 1 1 380px;
+      min-width: 0;
     }
 
-    /* =====================================================================
-       9. FRIENDLY TOAST NOTIFICATION
-       ===================================================================== */
-    .toast-banner {
+    .portal-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .portal-title {
+      font-size: clamp(1.35rem, 3.6vw, 1.85rem);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+
+    #portal-happening {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text);
+      background: color-mix(in srgb, var(--accent) 14%, transparent);
+      border-left: 3px solid var(--accent);
+      padding: 8px 12px;
+      border-radius: 8px;
+    }
+
+    .portal-svg-stage {
+      position: relative;
+      z-index: 2;
+      width: min(760px, 100%);
+      margin: 0 auto;
+      display: flex;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .portal-svg-stage svg {
+      width: 100%;
+      max-width: 680px;
+      height: 54px;
+      overflow: visible;
+    }
+
+    /* Capped Stacked Toast Notifications (#toast-stack, max 3) */
+    #toast-stack {
       position: fixed;
       left: 50%;
-      bottom: 20px;
-      z-index: 60;
-      max-width: min(92vw, 520px);
-      padding: 11px 18px;
-      border-radius: 999px;
-      background: rgba(15, 23, 42, 0.94);
-      color: #f8fafc;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
-      font-size: 0.88rem;
-      font-weight: 600;
-      text-align: center;
-      opacity: 0;
-      transform: translate(-50%, 16px);
+      bottom: calc(18px + env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      z-index: 40;
+      display: flex;
+      flex-direction: column-reverse;
+      gap: 8px;
+      width: min(92vw, 430px);
       pointer-events: none;
-      transition: opacity 0.24s ease, transform 0.24s ease;
     }
 
-    .toast-banner.is-visible {
-      opacity: 1;
-      transform: translate(-50%, 0);
+    .toast {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(15, 23, 42, 0.95);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+
+    .toast-close {
+      background: transparent;
+      border: none;
+      color: #cbd5e1;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 2px 6px;
+      border-radius: 8px;
+    }
+
+    .toast-close:hover {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.12);
     }
   </style>
 </head>
 <body>
-  <!-- Decorative Background & Animation Layers (pointer-events: none) -->
-  <div class="bg-atmosphere" aria-hidden="true"></div>
-  <div class="spidey-web-bg" aria-hidden="true"></div>
-  <div id="realmParticles" class="realm-particles" aria-hidden="true"></div>
-  <svg id="webSvgLayer" class="web-svg-layer" aria-hidden="true"></svg>
-  <div id="actorLayer" class="actor-layer" aria-hidden="true"></div>
+  <!-- Foreground In-Place Silk Web Layer -->
+  <canvas id="web-canvas" aria-hidden="true"></canvas>
 
-  <!-- Main Interactive App -->
-  <main class="app-shell">
-    <header class="top-bar">
-      <div class="realm-status">
-        <span class="status-dot" aria-hidden="true"></span>
-        <span id="realmLabel">Realm: Default Lab</span>
-      </div>
+  <!-- Foreground High-DPI Realm Kinematics Canvas -->
+  <canvas id="creature-canvas" aria-hidden="true"></canvas>
 
-      <div class="top-actions">
-        <button id="spinWebBtn" type="button" class="btn" style="display: none;">🕸️ Spin Web</button>
-        <button id="clearWebsBtn" type="button" class="btn" style="display: none;">✂️ Clear Webs</button>
-        <button id="resetRealmBtn" type="button" class="btn btn-danger-soft" style="display: none;">↩️ Reset Realm</button>
-        <button id="lumosToggleBtn" type="button" class="btn">🪄 Lumos</button>
+  <!-- Full-Screen World Portal (#world-portal) -->
+  <section id="world-portal" role="dialog" aria-modal="true" aria-labelledby="portal-title" aria-describedby="portal-happening" aria-hidden="true">
+    <div class="portal-backdrop"></div>
+    <div class="portal-banner">
+      <div class="portal-banner-copy">
+        <div class="portal-kicker" id="portal-kicker">Active Realm Scene</div>
+        <h2 class="portal-title" id="portal-title">Realm Title</h2>
+        <p id="portal-happening" aria-live="polite"></p>
       </div>
+      <button class="btn" id="portal-exit-btn" type="button">↩ Return to Bio</button>
+    </div>
+
+    <!-- Subtle SVG Kinematics Accent Strip -->
+    <div class="portal-svg-stage" aria-hidden="true">
+      <svg id="portal-kinematics-svg" viewBox="0 0 680 54" role="presentation">
+        <g id="svg-motion-group" transform="translate(340, 27)">
+          <line x1="-220" y1="0" x2="220" y2="0" stroke="currentColor" stroke-opacity="0.24" stroke-width="1.5" stroke-dasharray="5 6" />
+          <circle id="svg-pulse-node" cx="0" cy="0" r="6" fill="currentColor" opacity="0.85" />
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <!-- Main Bio Shell -->
+  <main class="app-shell" id="bio-shell">
+    <!-- 1. Top Bar (#top-bar) -->
+    <header id="top-bar">
+      <button class="btn" id="theme-toggle-btn" type="button" aria-pressed="false">
+        <span id="theme-toggle-label">🪄 Lumos</span>
+      </button>
     </header>
 
-    <section class="hero-card" aria-labelledby="heroTitle">
-      <p class="motto-line">"With great code comes great responsibility."</p>
-      <h1 id="heroTitle" class="hero-title">Upside Down R&amp;D Engineer</h1>
-      <p class="hero-subtitle">
-        Building resilient C# systems at Siemens R&amp;D by day—and exploring Spider-Man, Harry Potter,
-        The Upside Down, synth music, and classic cartoons (Shaun the Sheep, Pink Panther, Tom &amp; Jerry) in between builds.
+    <!-- 2. Hero Card (#hero-card) -->
+    <section id="hero-card" aria-labelledby="hero-title">
+      <div id="hero-kicker">With great code comes great responsibility</div>
+      <h1 class="hero-title" id="hero-title">Welcome to Komal&apos;s Fun Verse</h1>
+      <div class="hero-subtitle">R&amp;D Engineer</div>
+      <p class="hero-bio">
+        Building resilient systems in Siemens R&amp;D by day and exploring Spider-Man, Harry Potter, the Upside Down, and classic cartoons in between builds.
       </p>
-      <div class="tag-row">
-        <span class="tag">⚙️ Siemens R&amp;D</span>
-        <span class="tag">💻 C#</span>
-        <span class="tag">🕸️ Spider-Man</span>
-        <span class="tag">⚡ Harry Potter</span>
-        <span class="tag">👾 The Upside Down</span>
-        <span class="tag">🎵 Music &amp; Cartoons</span>
+      <div class="hero-actions">
+        <button class="btn" id="reset-btn" type="button">↺ Reset Realms</button>
       </div>
     </section>
 
-    <!-- Interactive Loadout Grid -->
-    <section class="section-block" aria-labelledby="loadoutHeading">
-      <div class="section-header">
-        <h2 id="loadoutHeading" class="section-title">Interactive Loadout</h2>
-        <span class="section-hint">Tap any card to trigger realms, audio, or chaos</span>
-      </div>
+    <!-- 3. Realm Cards Grid -->
+    <div class="section-header">
+      <h2 class="section-title">Fun Verse Realms</h2>
+    </div>
 
-      <div class="loadout-grid">
-        <button id="cardSpider" type="button" class="interest-card">
+    <section class="grid" aria-label="Fun Verse Realms">
+      <!-- Osborn Lab (#card-spidey) -->
+      <article class="card" id="card-spidey" data-realm="spidey" tabindex="0" role="button" aria-pressed="false">
+        <div>
           <div class="card-top">
             <span class="card-emoji" aria-hidden="true">🕸️</span>
-            <span class="card-badge">Realm</span>
+            <span class="tag-pill">Osborn Lab</span>
           </div>
-          <div>
-            <div class="card-name">Spider-Man</div>
-            <div class="card-desc">Web-shooter silk on the UI + crimson/blue web atmosphere.</div>
-          </div>
-        </button>
+          <h3 class="card-title">Osborn Lab</h3>
+          <p class="card-desc">Shoot silk webs right here</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-sm" id="shoot-web-btn" type="button">Shoot silk webs right here</button>
+          <button class="btn btn-sm" id="clear-webs-btn" type="button">Clear webs</button>
+          <span class="status-chip" id="web-status-text" data-web-count="0" aria-live="polite">Ready to fire silk webs</span>
+        </div>
+      </article>
 
-        <button id="cardHP" type="button" class="interest-card">
+      <!-- Hogwarts (#card-hp) -->
+      <article class="card" id="card-hp" data-realm="hogwarts" tabindex="0" role="button" aria-pressed="false">
+        <div>
           <div class="card-top">
             <span class="card-emoji" aria-hidden="true">🧹</span>
-            <span class="card-badge">Realm</span>
+            <span class="tag-pill">Hogwarts</span>
           </div>
-          <div>
-            <div class="card-name">Harry Potter</div>
-            <div class="card-desc">Broomstick wizard flying across Hogwarts night with sparks.</div>
-          </div>
-        </button>
-
-        <button id="cardUpside" type="button" class="interest-card">
-          <div class="card-top">
-            <span class="card-emoji" aria-hidden="true">👾</span>
-            <span class="card-badge">Realm</span>
-          </div>
-          <div>
-            <div class="card-name">The Upside Down</div>
-            <div class="card-desc">Hawkins spores, flickering lights &amp; crawling Demogorgon.</div>
-          </div>
-        </button>
-
-        <button id="cardMusic" type="button" class="interest-card">
-          <div class="card-top">
-            <span class="card-emoji" aria-hidden="true">🎹</span>
-            <span id="musicBadge" class="card-badge">Synth Off</span>
-          </div>
-          <div>
-            <div class="card-name">Music &amp; Synth</div>
-            <div class="card-desc">Toggle a live Web Audio groove &amp; play notes below.</div>
-          </div>
-        </button>
-
-        <button id="cardShaun" type="button" class="interest-card">
-          <div class="card-top">
-            <span class="card-emoji" aria-hidden="true">🐑</span>
-            <span class="card-badge">Flock</span>
-          </div>
-          <div>
-            <div class="card-name">Shaun the Sheep</div>
-            <div class="card-desc">Mossy Bottom mischief &amp; sheepish C# unit tests.</div>
-          </div>
-        </button>
-
-        <button id="cardPanther" type="button" class="interest-card">
-          <div class="card-top">
-            <span class="card-emoji" aria-hidden="true">🐾</span>
-            <span class="card-badge">Stealth</span>
-          </div>
-          <div>
-            <div class="card-name">Pink Panther</div>
-            <div class="card-desc">Tip-toeing around production bugs in pink stealth.</div>
-          </div>
-        </button>
-
-        <button id="cardTomJerry" type="button" class="interest-card">
-          <div class="card-top">
-            <span class="card-emoji" aria-hidden="true">🧀</span>
-            <span class="card-badge">Chase</span>
-          </div>
-          <div>
-            <div class="card-name">Tom &amp; Jerry</div>
-            <div class="card-desc">Endless slapstick chase—try catching Jerry below!</div>
-          </div>
-        </button>
-      </div>
-
-      <!-- Music Synth & Tom & Jerry Dodge Panel -->
-      <div class="panel-card">
-        <div class="panel-head">
-          <div class="panel-title">🎛️ Live Synth Pads &amp; Jerry Chase</div>
-          <button id="toggleGrooveBtn" type="button" class="btn">▶️ Start Groove</button>
+          <h3 class="card-title">Hogwarts</h3>
+          <p class="card-desc">Let&apos;s go to Hogwarts..</p>
         </div>
+      </article>
 
-        <div class="synth-pads" role="group" aria-label="Musical Synth Pads">
-          <button type="button" class="pad-btn" data-note="261.63" data-label="C4">C4</button>
-          <button type="button" class="pad-btn" data-note="329.63" data-label="E4">E4</button>
-          <button type="button" class="pad-btn" data-note="392.00" data-label="G4">G4</button>
-          <button type="button" class="pad-btn" data-note="493.88" data-label="B4">B4</button>
+      <!-- Upside Down (#card-st) -->
+      <article class="card" id="card-st" data-realm="upside" tabindex="0" role="button" aria-pressed="false">
+        <div>
+          <div class="card-top">
+            <span class="card-emoji" aria-hidden="true">🧇</span>
+            <span class="tag-pill">Upside Down</span>
+          </div>
+          <h3 class="card-title">Upside Down</h3>
+          <p class="card-desc">Let&apos;s go to Upside Down..</p>
         </div>
+      </article>
 
-        <div id="chaseArena" class="chase-arena">
-          <span class="chase-caption">Tom is watching... try tapping Jerry!</span>
-          <button id="dodgeJerryBtn" type="button" class="dodge-jerry-btn">🧀 Catch Jerry</button>
+      <!-- 90's Cartoon World (#card-cartoons) -->
+      <article class="card" id="card-cartoons" data-realm="cartoons" tabindex="0" role="button" aria-pressed="false">
+        <div>
+          <div class="card-top">
+            <span class="card-emoji" aria-hidden="true">🎨</span>
+            <span class="tag-pill">90&apos;s Cartoon World</span>
+          </div>
+          <h3 class="card-title">90&apos;s Cartoon World</h3>
+          <p class="card-desc">Let&apos;s go to 90&apos;s Cartoon World..</p>
         </div>
-      </div>
+      </article>
     </section>
 
-    <!-- 20-Second Multiverse Tap Mini-Game -->
-    <section class="section-block" aria-labelledby="gameHeading">
-      <div class="section-header">
-        <h2 id="gameHeading" class="section-title">20s Multiverse Tap Sprint</h2>
-        <span class="section-hint">Tap spawning targets before time runs out</span>
-      </div>
+    <!-- 4. 20-Second Tap Sprint Mini-Game -->
+    <div class="section-header">
+      <h2 class="section-title">20-Second Tap Sprint</h2>
+    </div>
 
-      <div class="panel-card">
-        <div class="game-hud">
-          <div class="hud-stats">
-            <span class="stat-pill">⏱️ Time: <span id="gameTimer">20</span>s</span>
-            <span class="stat-pill">⭐ Score: <span id="gameScore">0</span></span>
-            <span class="stat-pill">🏆 Best: <span id="gameBest">0</span></span>
-          </div>
-          <button id="startGameBtn" type="button" class="btn btn-accent">🚀 Start 20s Sprint</button>
+    <section class="sprint-panel" aria-labelledby="sprint-heading">
+      <div class="sprint-hud">
+        <div class="sprint-stats" id="sprint-heading">
+          <span id="sprint-status">⏱️ 20s • Score: 0</span>
+          <span id="sprint-best">🏆 Best: 0</span>
         </div>
-
-        <div id="gameStage" class="game-stage" aria-live="polite"></div>
+        <button class="btn btn-sm" id="sprint-btn" type="button">▶ Start Sprint</button>
+      </div>
+      <div class="sprint-arena" id="sprint-arena" aria-label="20-Second Tap Sprint Arena">
+        <button class="sprint-target" id="sprint-tap-btn" type="button">⚡ Tap Target!</button>
       </div>
     </section>
-
-    <footer class="footer-bar">
-      <button id="mischiefBtn" type="button" class="btn">✨ Mischief Managed</button>
-      <p class="footer-note">Built for Instagram Link-in-Bio • Siemens R&amp;D • C# • Multiverse &amp; Cartoons</p>
-    </footer>
   </main>
 
-  <div id="toastBanner" class="toast-banner" role="status" aria-live="polite"></div>
+  <!-- 5. Capped Stacked Toast Notifications (#toast-stack, max 3) -->
+  <div id="toast-stack" aria-live="polite" aria-atomic="false"></div>
 
   <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      /* ===================================================================
-         SAFE DOM & TOAST UTILITIES
-         =================================================================== */
+    (() => {
+      "use strict";
+
+      const htmlEl = document.documentElement;
       const body = document.body;
-      const realmLabel = document.getElementById('realmLabel');
-      const spinWebBtn = document.getElementById('spinWebBtn');
-      const clearWebsBtn = document.getElementById('clearWebsBtn');
-      const resetRealmBtn = document.getElementById('resetRealmBtn');
-      const lumosToggleBtn = document.getElementById('lumosToggleBtn');
-      const realmParticles = document.getElementById('realmParticles');
-      const webSvgLayer = document.getElementById('webSvgLayer');
-      const actorLayer = document.getElementById('actorLayer');
-      const toastBanner = document.getElementById('toastBanner');
 
-      const cardSpider = document.getElementById('cardSpider');
-      const cardHP = document.getElementById('cardHP');
-      const cardUpside = document.getElementById('cardUpside');
-      const cardMusic = document.getElementById('cardMusic');
-      const cardShaun = document.getElementById('cardShaun');
-      const cardPanther = document.getElementById('cardPanther');
-      const cardTomJerry = document.getElementById('cardTomJerry');
-      const musicBadge = document.getElementById('musicBadge');
-      const toggleGrooveBtn = document.getElementById('toggleGrooveBtn');
+      // Top bar & Hero controls
+      const themeToggleBtn = document.getElementById("theme-toggle-btn");
+      const themeToggleLabel = document.getElementById("theme-toggle-label");
+      const resetBtn = document.getElementById("reset-btn");
 
-      const chaseArena = document.getElementById('chaseArena');
-      const dodgeJerryBtn = document.getElementById('dodgeJerryBtn');
+      // Realm cards & Osborn Lab controls
+      const spideyCard = document.getElementById("card-spidey");
+      const hpCard = document.getElementById("card-hp");
+      const udCard = document.getElementById("card-st");
+      const toonCard = document.getElementById("card-cartoons");
 
-      const startGameBtn = document.getElementById('startGameBtn');
-      const gameTimerEl = document.getElementById('gameTimer');
-      const gameScoreEl = document.getElementById('gameScore');
-      const gameBestEl = document.getElementById('gameBest');
-      const gameStage = document.getElementById('gameStage');
-      const mischiefBtn = document.getElementById('mischiefBtn');
+      const shootWebBtn = document.getElementById("shoot-web-btn");
+      const clearWebsBtn = document.getElementById("clear-webs-btn");
+      const webStatusText = document.getElementById("web-status-text");
 
-      let toastTimer = null;
-      function showToast(msg) {
-        try {
-          if (!toastBanner) return;
-          toastBanner.textContent = msg;
-          toastBanner.classList.add('is-visible');
-          clearTimeout(toastTimer);
-          toastTimer = setTimeout(() => {
-            toastBanner.classList.remove('is-visible');
-          }, 2600);
-        } catch (_) {}
+      // World Portal controls & live realm scene description
+      const portalEl = document.getElementById("world-portal");
+      const portalKicker = document.getElementById("portal-kicker");
+      const portalTitle = document.getElementById("portal-title");
+      const portalHappening = document.getElementById("portal-happening");
+      const portalExitBtn = document.getElementById("portal-exit-btn");
+      const svgMotionGroup = document.getElementById("svg-motion-group");
+      const svgPulseNode = document.getElementById("svg-pulse-node");
+
+      // High-DPI canvases
+      const webCanvas = document.getElementById("web-canvas");
+      const webCtx = webCanvas.getContext("2d");
+      const creatureCanvas = document.getElementById("creature-canvas");
+      const ctx = creatureCanvas.getContext("2d");
+
+      // Tap Sprint controls
+      const sprintStatusEl = document.getElementById("sprint-status");
+      const sprintBestEl = document.getElementById("sprint-best");
+      const sprintBtn = document.getElementById("sprint-btn");
+      const sprintArena = document.getElementById("sprint-arena");
+      const sprintTapBtn = document.getElementById("sprint-tap-btn");
+
+      // Toast container
+      const toastStack = document.getElementById("toast-stack");
+
+      const BEST_STORAGE_KEY = "komal_funverse_sprint_best_v1";
+
+      // Reduced motion preference
+      const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+      let prefersReducedMotion = reducedMotionQuery.matches;
+      const handleMotionChange = (evt) => {
+        prefersReducedMotion = evt.matches;
+      };
+      if (typeof reducedMotionQuery.addEventListener === "function") {
+        reducedMotionQuery.addEventListener("change", handleMotionChange);
+      } else if (typeof reducedMotionQuery.addListener === "function") {
+        reducedMotionQuery.addListener(handleMotionChange);
       }
 
-      /* ===================================================================
-         WEB AUDIO API SYNTH & GROOVE ENGINE
-         =================================================================== */
-      let audioCtx = null;
-      let grooveInterval = null;
-      let grooveStep = 0;
-      let isGroovePlaying = false;
+      // Active realm & Osborn Lab state
+      let activeRealm = null; // null | "hogwarts" | "upside" | "cartoons"
+      let spideyActive = false;
+      let lastFocusedElement = null;
 
-      function ensureAudioContext() {
+      // High-DPI viewport metrics
+      let viewW = Math.max(320, window.innerWidth);
+      let viewH = Math.max(320, window.innerHeight);
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      function resizeCanvases() {
         try {
-          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-          if (!AudioContextClass) return null;
-          if (!audioCtx) {
-            audioCtx = new AudioContextClass();
+          viewW = Math.max(320, window.innerWidth);
+          viewH = Math.max(320, window.innerHeight);
+          dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+          webCanvas.width = Math.floor(viewW * dpr);
+          webCanvas.height = Math.floor(viewH * dpr);
+          webCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+          creatureCanvas.width = Math.floor(viewW * dpr);
+          creatureCanvas.height = Math.floor(viewH * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        } catch (_err) {
+          // Ignore canvas resize errors
+        }
+      }
+      resizeCanvases();
+      window.addEventListener("resize", resizeCanvases);
+
+      // Capped Stacked Toast Notification System (#toast-stack, max 3)
+      const MAX_TOASTS = 3;
+      function showToast(message, durationMs = 2600) {
+        if (!toastStack || !message) return;
+        try {
+          while (toastStack.children.length >= MAX_TOASTS) {
+            const oldest = toastStack.firstElementChild;
+            if (oldest && oldest.parentNode === toastStack) {
+              toastStack.removeChild(oldest);
+            } else {
+              break;
+            }
           }
-          if (audioCtx.state === 'suspended') {
-            audioCtx.resume().catch(() => {});
+
+          const toast = document.createElement("div");
+          toast.className = "toast";
+          toast.setAttribute("role", "status");
+
+          const textEl = document.createElement("span");
+          textEl.textContent = message;
+
+          const closeBtn = document.createElement("button");
+          closeBtn.type = "button";
+          closeBtn.className = "toast-close";
+          closeBtn.setAttribute("aria-label", "Dismiss notification");
+          closeBtn.textContent = "✕";
+
+          let dismissed = false;
+          const dismiss = () => {
+            if (dismissed) return;
+            dismissed = true;
+            toast.style.opacity = "0";
+            toast.style.transform = "translateY(8px)";
+            window.setTimeout(() => {
+              if (toast.parentNode === toastStack) {
+                toastStack.removeChild(toast);
+              }
+            }, 180);
+          };
+
+          closeBtn.addEventListener("click", dismiss);
+          toast.appendChild(textEl);
+          toast.appendChild(closeBtn);
+          toastStack.appendChild(toast);
+
+          window.setTimeout(dismiss, durationMs);
+        } catch (_err) {
+          // Ignore DOM toast errors
+        }
+      }
+
+      // Continuous Multi-Voice Web Audio Synthesizer Theme Loops & Sound Cues
+      const realmAudio = (() => {
+        let audioCtx = null;
+        let loopTimer = null;
+        let stepIndex = 0;
+        let currentTheme = null;
+
+        function ensureContext() {
+          try {
+            const AudioConstructor = window.AudioContext || window.webkitAudioContext;
+            if (!AudioConstructor) return null;
+            if (!audioCtx) {
+              audioCtx = new AudioConstructor();
+            }
+            if (audioCtx.state === "suspended") {
+              audioCtx.resume().catch(() => {});
+            }
+            return audioCtx;
+          } catch (_err) {
+            return null;
           }
-          return audioCtx;
-        } catch (_) {
-          return null;
         }
-      }
 
-      function playTone(freq, durationSec = 0.22, type = 'triangle', volume = 0.08) {
-        try {
-          const ctx = ensureAudioContext();
-          if (!ctx) return;
-          const now = ctx.currentTime;
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = type;
-          osc.frequency.setValueAtTime(freq, now);
+        function triggerVoice(freq, durationSec, wave = "sine", peak = 0.06, delaySec = 0) {
+          const ac = ensureContext();
+          if (!ac) return;
+          try {
+            const now = ac.currentTime + Math.max(0, delaySec);
+            const osc = ac.createOscillator();
+            const gain = ac.createGain();
 
-          gain.gain.setValueAtTime(0.0001, now);
-          gain.gain.exponentialRampToValueAtTime(volume, now + 0.015);
-          gain.gain.exponentialRampToValueAtTime(0.0001, now + durationSec);
+            osc.type = wave;
+            osc.frequency.setValueAtTime(freq, now);
 
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(now);
-          osc.stop(now + durationSec + 0.02);
-        } catch (_) {}
-      }
+            gain.gain.setValueAtTime(0.0001, now);
+            gain.gain.linearRampToValueAtTime(peak, now + 0.015);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + Math.max(0.04, durationSec));
 
-      const grooveNotes = [261.63, 311.13, 349.23, 369.99, 392.00, 466.16, 392.00, 349.23];
+            osc.connect(gain);
+            gain.connect(ac.destination);
 
-      function startGroove() {
-        if (isGroovePlaying) return;
-        ensureAudioContext();
-        isGroovePlaying = true;
-        if (musicBadge) musicBadge.textContent = 'Synth On';
-        if (toggleGrooveBtn) toggleGrooveBtn.textContent = '⏹️ Stop Groove';
-        if (cardMusic) cardMusic.classList.add('is-active');
-
-        playTone(grooveNotes[0], 0.2, 'sawtooth', 0.05);
-        grooveInterval = setInterval(() => {
-          grooveStep = (grooveStep + 1) % grooveNotes.length;
-          playTone(grooveNotes[grooveStep], 0.19, 'sawtooth', 0.045);
-          if (grooveStep % 2 === 0) {
-            playTone(grooveNotes[grooveStep] * 0.5, 0.25, 'sine', 0.07);
+            osc.start(now);
+            osc.stop(now + durationSec + 0.02);
+          } catch (_err) {
+            // Ignore audio scheduling errors
           }
-        }, 280);
-      }
-
-      function stopGroove() {
-        isGroovePlaying = false;
-        if (grooveInterval) {
-          clearInterval(grooveInterval);
-          grooveInterval = null;
         }
-        if (musicBadge) musicBadge.textContent = 'Synth Off';
-        if (toggleGrooveBtn) toggleGrooveBtn.textContent = '▶️ Start Groove';
-        if (cardMusic) cardMusic.classList.remove('is-active');
-      }
 
-      function toggleGroove() {
-        if (isGroovePlaying) {
-          stopGroove();
-          showToast('🎹 Synth groove paused.');
-        } else {
-          startGroove();
-          showToast('🎵 Multiverse synth groove live!');
+        function stepPattern(theme, idx) {
+          if (theme === "spidey") {
+            const bassNotes = [55.0, 55.0, 65.41, 58.27, 73.42, 65.41, 55.0, 49.0];
+            const f = bassNotes[idx % bassNotes.length];
+            triggerVoice(f, 0.24, "sawtooth", 0.062, 0);
+            triggerVoice(f * 2, 0.15, "triangle", 0.036, 0.02);
+            if (idx % 4 === 2) {
+              triggerVoice(f * 3, 0.11, "sine", 0.024, 0.04);
+            }
+          } else if (theme === "hogwarts") {
+            const motif = [293.66, 392.0, 466.16, 440.0, 392.0, 587.33, 523.25, 440.0, 392.0, 329.63, 349.23, 293.66];
+            const f = motif[idx % motif.length];
+            triggerVoice(f, 0.34, "sine", 0.062, 0);
+            triggerVoice(f * 1.5, 0.24, "triangle", 0.026, 0.02);
+            triggerVoice(f * 2, 0.18, "sine", 0.018, 0.04);
+          } else if (theme === "upside") {
+            const ostinato = [130.81, 155.56, 196.0, 233.08, 196.0, 155.56, 174.61, 155.56];
+            const f = ostinato[idx % ostinato.length];
+            triggerVoice(f, 0.21, "sawtooth", 0.052, 0);
+            triggerVoice(f * 0.5, 0.25, "sine", 0.064, 0);
+            triggerVoice(f * 1.5, 0.16, "triangle", 0.022, 0.03);
+          } else if (theme === "cartoons") {
+            const notes = [261.63, 329.63, 392.0, 523.25, 392.0, 349.23, 293.66, 440.0];
+            const f = notes[idx % notes.length];
+            triggerVoice(f, 0.15, "triangle", 0.064, 0);
+            triggerVoice(f * 1.25, 0.12, "sine", 0.032, 0.03);
+            if (idx % 2 === 1) {
+              triggerVoice(f * 2, 0.1, "sine", 0.024, 0.06);
+            }
+          }
         }
-      }
 
-      /* ===================================================================
-         LUMOS / NOX LIGHT & DARK TOGGLE
-         =================================================================== */
-      let isLumos = false;
-      function updateLumosButton() {
-        if (!lumosToggleBtn) return;
-        lumosToggleBtn.textContent = isLumos ? '🌑 Nox' : '🪄 Lumos';
-      }
-
-      if (lumosToggleBtn) {
-        lumosToggleBtn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          isLumos = !isLumos;
-          body.classList.toggle('lumos-mode', isLumos);
-          updateLumosButton();
-          playTone(isLumos ? 587.33 : 293.66, 0.24, 'sine', 0.07);
-          showToast(isLumos ? '🪄 Lumos! Illumination cast.' : '🌑 Nox! Shadows restored.');
-        });
-      }
-
-      /* ===================================================================
-         REALISTIC SILK-SPINNING WEBSHOOTER (SPIDER-MAN REALM)
-         =================================================================== */
-      const spunWebs = [];
-      let webRafId = null;
-      let lastPointer = { x: null, y: null };
-
-      document.addEventListener('pointermove', (e) => {
-        lastPointer = { x: e.clientX, y: e.clientY };
-      }, { passive: true });
-
-      function clearAllWebs() {
-        spunWebs.length = 0;
-        if (webRafId !== null) {
-          cancelAnimationFrame(webRafId);
-          webRafId = null;
+        function stop() {
+          if (loopTimer !== null) {
+            window.clearInterval(loopTimer);
+            loopTimer = null;
+          }
+          currentTheme = null;
+          stepIndex = 0;
         }
-        if (webSvgLayer) {
-          webSvgLayer.innerHTML = '';
-        }
-      }
 
-      function findUiAnchors(hubX, hubY, w, h) {
-        const anchors = [];
-        const seen = new Set();
-        try {
-          const selectors = ['.top-bar', '.hero-card', '.interest-card', '.panel-card'];
-          selectors.forEach((sel) => {
-            document.querySelectorAll(sel).forEach((el) => {
-              const r = el.getBoundingClientRect();
-              if (r.width < 20 || r.height < 20) return;
-              if (r.bottom < 0 || r.top > h || r.right < 0 || r.left > w) return;
-              const pts = [
-                { x: r.left + r.width * 0.15, y: r.top + 3 },
-                { x: r.right - r.width * 0.15, y: r.top + 3 },
-                { x: r.left + 3, y: r.top + r.height * 0.5 },
-                { x: r.right - 3, y: r.top + r.height * 0.5 },
-                { x: r.left + r.width * 0.5, y: r.bottom - 3 }
-              ];
-              pts.forEach((pt) => {
-                const key = `${Math.round(pt.x / 20)}_${Math.round(pt.y / 20)}`;
-                if (seen.has(key)) return;
-                seen.add(key);
-                const d = Math.hypot(pt.x - hubX, pt.y - hubY);
-                if (d > 42 && d < Math.min(w, h) * 0.65) {
-                  anchors.push({ x: pt.x, y: pt.y, d });
-                }
-              });
-            });
-          });
-        } catch (_) {}
-
-        anchors.sort((a, b) => a.d - b.d);
-        const chosen = anchors.slice(0, 5);
-
-        const fallbackAngles = [-2.35, -0.78, 0.78, 2.35];
-        fallbackAngles.forEach((ang, idx) => {
-          if (chosen.length >= 6) return;
-          const radius = Math.min(w, h) * (0.26 + (idx % 2) * 0.11);
-          chosen.push({
-            x: Math.max(12, Math.min(w - 12, hubX + Math.cos(ang) * radius)),
-            y: Math.max(12, Math.min(h - 12, hubY + Math.sin(ang) * radius)),
-            d: radius
-          });
-        });
-
-        chosen.sort((a, b) => Math.atan2(a.y - hubY, a.x - hubX) - Math.atan2(b.y - hubY, b.x - hubX));
-        return chosen;
-      }
-
-      function runWebAnimationLoop() {
-        if (webRafId !== null) return;
-
-        function step(now) {
-          if (currentRealm !== 'spidey' || spunWebs.length === 0) {
-            webRafId = null;
+        function start(theme) {
+          if (!theme) {
+            stop();
             return;
           }
-
-          for (let i = spunWebs.length - 1; i >= 0; i--) {
-            const web = spunWebs[i];
-            if (spunWebs.length > 4 && i < spunWebs.length - 4) {
-              web.group.remove();
-              spunWebs.splice(i, 1);
-              continue;
-            }
-
-            const elapsed = now - web.createdAt;
-            const tSec = elapsed * 0.001;
-
-            // 1. Whipping silk strand from lower wrist shooter to impact hub
-            const reach = Math.min(1, elapsed / web.shotDurationMs);
-            const eased = 1 - Math.pow(1 - reach, 3);
-            const tipX = web.originX + (web.hubX - web.originX) * eased;
-            const tipY = web.originY + (web.hubY - web.originY) * eased;
-
-            const settle = Math.max(0, (elapsed - web.shotDurationMs) / 680);
-            const waveAmp = reach < 1
-              ? Math.sin(reach * Math.PI) * 18
-              : Math.sin(settle * Math.PI * 5) * 9 * Math.pow(1 - settle, 2);
-
-            const ctrlX = (web.originX + tipX) * 0.5 + web.perpX * waveAmp;
-            const ctrlY = (web.originY + tipY) * 0.5 + web.perpY * waveAmp;
-            web.shotPath.setAttribute(
-              'd',
-              `M ${web.originX.toFixed(1)} ${web.originY.toFixed(1)} Q ${ctrlX.toFixed(1)} ${ctrlY.toFixed(1)} ${tipX.toFixed(1)} ${tipY.toFixed(1)}`
-            );
-
-            if (reach < 1) {
-              web.leadTip.setAttribute('opacity', '1');
-              web.leadTip.setAttribute('cx', tipX.toFixed(1));
-              web.leadTip.setAttribute('cy', tipY.toFixed(1));
-            } else {
-              web.leadTip.setAttribute('opacity', '0');
-            }
-
-            // 2. Radial spokes extending toward UI cards & edges
-            const spokeStart = web.shotDurationMs * 0.7;
-            const spokeProgress = Math.max(0, Math.min(1, (elapsed - spokeStart) / 340));
-            const spokeTips = [];
-
-            web.spokes.forEach((spoke, idx) => {
-              const stagger = Math.max(0, Math.min(1, (spokeProgress * (web.spokes.length + 1) - idx) / 1.55));
-              const sx = web.hubX + (spoke.x - web.hubX) * stagger;
-              const sy = web.hubY + (spoke.y - web.hubY) * stagger;
-
-              const sway = stagger >= 1
-                ? Math.sin(tSec * 2.2 + spoke.phase) * 2.2
-                : Math.sin(stagger * Math.PI) * 5.5;
-              const scx = (web.hubX + sx) * 0.5 - spoke.ny * sway;
-              const scy = (web.hubY + sy) * 0.5 + spoke.nx * sway;
-
-              spoke.path.setAttribute(
-                'd',
-                `M ${web.hubX.toFixed(1)} ${web.hubY.toFixed(1)} Q ${scx.toFixed(1)} ${scy.toFixed(1)} ${sx.toFixed(1)} ${sy.toFixed(1)}`
-              );
-
-              const anchorVis = stagger > 0.88 ? Math.min(1, (stagger - 0.88) / 0.12) : 0;
-              spoke.node.setAttribute('cx', sx.toFixed(1));
-              spoke.node.setAttribute('cy', sy.toFixed(1));
-              spoke.node.setAttribute('opacity', anchorVis.toFixed(2));
-
-              spokeTips.push({ x: sx, y: sy });
-            });
-
-            // 3. Concentric orb-web spiral cross-threads weaving between radial spokes
-            const ringStart = spokeStart + 210;
-            const ringProgress = Math.max(0, Math.min(1, (elapsed - ringStart) / 380));
-
-            web.rings.forEach((ring, rIdx) => {
-              const rStag = Math.max(0, Math.min(1, ringProgress * 2.2 - rIdx * 0.45));
-              if (rStag <= 0.02 || spokeTips.length < 2) {
-                ring.path.setAttribute('d', '');
-                ring.path.setAttribute('opacity', '0');
-                return;
-              }
-
-              const count = spokeTips.length;
-              const activeSegs = Math.max(2, Math.round(count * rStag));
-              let dStr = '';
-
-              for (let k = 0; k < activeSegs; k++) {
-                const a = spokeTips[k % count];
-                const b = spokeTips[(k + 1) % count];
-                const ax = web.hubX + (a.x - web.hubX) * ring.scale;
-                const ay = web.hubY + (a.y - web.hubY) * ring.scale;
-                const bx = web.hubX + (b.x - web.hubX) * ring.scale;
-                const by = web.hubY + (b.y - web.hubY) * ring.scale;
-
-                const midX = (ax + bx) * 0.5;
-                const midY = (ay + by) * 0.5;
-                const sagX = midX + (web.hubX - midX) * 0.18 + Math.sin(tSec * 2 + k + rIdx) * 1.4;
-                const sagY = midY + (web.hubY - midY) * 0.18 + Math.cos(tSec * 2 + k + rIdx) * 1.4;
-
-                if (k === 0) dStr += `M ${ax.toFixed(1)} ${ay.toFixed(1)} `;
-                dStr += `Q ${sagX.toFixed(1)} ${sagY.toFixed(1)} ${bx.toFixed(1)} ${by.toFixed(1)} `;
-              }
-
-              ring.path.setAttribute('d', dStr.trim());
-              ring.path.setAttribute('opacity', (0.75 * Math.min(1, rStag * 1.4)).toFixed(2));
-            });
-
-            const ageSec = elapsed * 0.001;
-            const groupOpacity = ageSec > 18 ? Math.max(0.25, 1 - (ageSec - 18) * 0.08) : 1;
-            web.group.setAttribute('opacity', groupOpacity.toFixed(2));
+          if (currentTheme === theme && loopTimer !== null) {
+            ensureContext();
+            return;
           }
+          stop();
+          currentTheme = theme;
+          stepIndex = 0;
 
-          webRafId = requestAnimationFrame(step);
+          const intervalMs =
+            theme === "hogwarts" ? 310 :
+            theme === "upside" ? 210 :
+            theme === "cartoons" ? 225 : 250;
+
+          stepPattern(currentTheme, stepIndex++);
+          loopTimer = window.setInterval(() => {
+            if (!currentTheme) return;
+            stepPattern(currentTheme, stepIndex++);
+          }, intervalMs);
         }
 
-        webRafId = requestAnimationFrame(step);
+        function cueWebShot() {
+          triggerVoice(220, 0.08, "sawtooth", 0.05, 0);
+          triggerVoice(660, 0.11, "triangle", 0.045, 0.02);
+        }
+
+        function cueWand(isNox) {
+          if (isNox) {
+            triggerVoice(440, 0.13, "triangle", 0.05, 0);
+            triggerVoice(293.66, 0.16, "sine", 0.045, 0.05);
+          } else {
+            triggerVoice(587.33, 0.12, "triangle", 0.05, 0);
+            triggerVoice(880, 0.16, "sine", 0.05, 0.05);
+          }
+        }
+
+        function cueReset() {
+          triggerVoice(392.0, 0.1, "triangle", 0.045, 0);
+          triggerVoice(261.63, 0.14, "sine", 0.045, 0.05);
+        }
+
+        function chime(freq = 523.25, duration = 0.12, wave = "triangle") {
+          triggerVoice(freq, duration, wave, 0.055, 0);
+        }
+
+        return { start, stop, cueWebShot, cueWand, cueReset, chime };
+      })();
+
+      // In-Place Multi-Strand Radial & Cross-Tie Catenary Silk Web Shooter (#web-canvas)
+      const webs = [];
+      const webBursts = [];
+      const MAX_WEBS = 12;
+
+      function updateWebStatus() {
+        const count = webs.length;
+        webStatusText.dataset.webCount = String(count);
+        if (count === 0) {
+          webStatusText.textContent = "Ready to fire silk webs";
+        } else {
+          webStatusText.textContent = `${count} ${count === 1 ? "Web" : "Webs"} Active`;
+        }
       }
 
-      function shootWebAt(targetX, targetY) {
-        try {
-          if (!webSvgLayer) return;
-          const w = window.innerWidth || 360;
-          const h = window.innerHeight || 640;
-          const svgNS = 'http://www.w3.org/2000/svg';
+      function createWebAt(tx, ty) {
+        if (webs.length >= MAX_WEBS) {
+          webs.shift();
+        }
 
-          const hubX = Math.max(24, Math.min(w - 24, targetX));
-          const hubY = Math.max(24, Math.min(h - 24, targetY));
-          const originX = hubX < w * 0.5 ? w * 0.15 : w * 0.85;
-          const originY = Math.min(h - 10, h * 0.96);
+        const fromTop = Math.random() < 0.72;
+        const ax = fromTop
+          ? Math.max(24, Math.min(viewW - 24, tx + (Math.random() - 0.5) * (viewW * 0.44)))
+          : tx >= viewW * 0.5
+          ? Math.max(12, viewW * 0.03)
+          : Math.min(viewW - 12, viewW * 0.97);
+        const ay = fromTop
+          ? Math.max(10, viewH * (0.02 + Math.random() * 0.04))
+          : Math.max(24, Math.min(viewH * 0.4, ty - 90 - Math.random() * 70));
 
-          const dx = hubX - originX;
-          const dy = hubY - originY;
-          const dist = Math.hypot(dx, dy) || 1;
-          const perpX = -dy / dist;
-          const perpY = dx / dist;
+        const span = Math.hypot(tx - ax, ty - ay);
+        const sag = Math.max(24, Math.min(88, span * 0.15 + 18));
+        const radius = Math.max(60, Math.min(94, Math.min(viewW, viewH) * 0.125));
 
-          const group = document.createElementNS(svgNS, 'g');
+        webs.push({
+          ax,
+          ay,
+          tx,
+          ty,
+          sag,
+          radius,
+          springPos: 1.0,
+          springVel: -5.2,
+          phase: Math.random() * Math.PI * 2
+        });
 
-          const rings = [0.36, 0.64, 0.88].map((scale) => {
-            const p = document.createElementNS(svgNS, 'path');
-            p.setAttribute('fill', 'none');
-            p.setAttribute('stroke', 'rgba(241, 245, 249, 0.8)');
-            p.setAttribute('stroke-width', '1.35');
-            p.setAttribute('stroke-linecap', 'round');
-            p.setAttribute('opacity', '0');
-            group.appendChild(p);
-            return { path: p, scale };
-          });
+        spideyActive = true;
+        updateWebStatus();
+        syncVisualState();
 
-          const anchors = findUiAnchors(hubX, hubY, w, h);
-          const spokes = anchors.map((pt, idx) => {
-            const sdx = pt.x - hubX;
-            const sdy = pt.y - hubY;
-            const slen = Math.hypot(sdx, sdy) || 1;
-
-            const p = document.createElementNS(svgNS, 'path');
-            p.setAttribute('fill', 'none');
-            p.setAttribute('stroke', 'rgba(255, 255, 255, 0.92)');
-            p.setAttribute('stroke-width', '1.8');
-            p.setAttribute('stroke-linecap', 'round');
-            group.appendChild(p);
-
-            const node = document.createElementNS(svgNS, 'circle');
-            node.setAttribute('r', '3.5');
-            node.setAttribute('fill', '#f43f5e');
-            node.setAttribute('stroke', '#ffffff');
-            node.setAttribute('stroke-width', '1.2');
-            node.setAttribute('opacity', '0');
-            group.appendChild(node);
-
-            return {
-              x: pt.x,
-              y: pt.y,
-              nx: sdx / slen,
-              ny: sdy / slen,
-              phase: idx * 1.1,
-              path: p,
-              node
-            };
-          });
-
-          const shotPath = document.createElementNS(svgNS, 'path');
-          shotPath.setAttribute('fill', 'none');
-          shotPath.setAttribute('stroke', '#ffffff');
-          shotPath.setAttribute('stroke-width', '2.5');
-          shotPath.setAttribute('stroke-linecap', 'round');
-          group.appendChild(shotPath);
-
-          const hubDot = document.createElementNS(svgNS, 'circle');
-          hubDot.setAttribute('cx', hubX.toFixed(1));
-          hubDot.setAttribute('cy', hubY.toFixed(1));
-          hubDot.setAttribute('r', '5.5');
-          hubDot.setAttribute('fill', '#ffffff');
-          hubDot.setAttribute('stroke', '#f43f5e');
-          hubDot.setAttribute('stroke-width', '2');
-          group.appendChild(hubDot);
-
-          const leadTip = document.createElementNS(svgNS, 'circle');
-          leadTip.setAttribute('r', '4');
-          leadTip.setAttribute('fill', '#fde047');
-          leadTip.setAttribute('opacity', '0');
-          group.appendChild(leadTip);
-
-          webSvgLayer.appendChild(group);
-
-          spunWebs.push({
-            group,
-            originX,
-            originY,
-            hubX,
-            hubY,
-            perpX,
-            perpY,
-            shotDurationMs: Math.max(150, Math.min(260, dist * 0.32)),
-            createdAt: performance.now(),
-            shotPath,
-            leadTip,
-            spokes,
-            rings
-          });
-
-          runWebAnimationLoop();
-          playTone(784, 0.08, 'triangle', 0.04);
-        } catch (_) {}
+        if (!prefersReducedMotion) {
+          for (let i = 0; i < 24; i++) {
+            const ang = (i / 24) * Math.PI * 2 + (Math.random() - 0.5) * 0.18;
+            const spd = 55 + Math.random() * 145;
+            webBursts.push({
+              x: tx,
+              y: ty,
+              vx: Math.cos(ang) * spd,
+              vy: Math.sin(ang) * spd - 16,
+              life: 0.58,
+              maxLife: 0.58,
+              crimson: i % 3 === 0
+            });
+            if (webBursts.length > 140) webBursts.shift();
+          }
+        }
       }
 
-      function spinWebSmart() {
-        const w = window.innerWidth || 360;
-        const h = window.innerHeight || 640;
-        const hasPtr = typeof lastPointer.x === 'number' && typeof lastPointer.y === 'number';
-        const tx = hasPtr ? lastPointer.x : w * (0.3 + Math.random() * 0.4);
-        const ty = hasPtr ? lastPointer.y : h * (0.26 + Math.random() * 0.36);
-        shootWebAt(tx, ty);
+      function clearWebs() {
+        webs.length = 0;
+        webBursts.length = 0;
+        webCtx.clearRect(0, 0, viewW, viewH);
+        spideyActive = false;
+        updateWebStatus();
+        syncVisualState();
       }
 
-      document.addEventListener('click', (e) => {
-        if (currentRealm !== 'spidey') return;
-        if (e.target.closest('button, a, input, .interest-card, .pad-btn')) return;
-        shootWebAt(e.clientX, e.clientY);
+      function renderWebCanvas(dt) {
+        webCtx.clearRect(0, 0, viewW, viewH);
+        if (webs.length === 0) return;
+
+        const isNox = htmlEl.classList.contains("nox");
+        const stiffness = 68;
+        const damping = 8.4;
+
+        for (let i = 0; i < webs.length; i++) {
+          const w = webs[i];
+          if (!prefersReducedMotion) {
+            w.phase += dt * 4.5;
+            const accel = -stiffness * (w.springPos - 1) - damping * w.springVel;
+            w.springVel += accel * dt;
+            w.springPos += w.springVel * dt;
+          } else {
+            w.springPos = 1;
+          }
+
+          const recoil = Math.max(0.75, Math.min(1.24, w.springPos));
+          const sway = prefersReducedMotion ? 0 : Math.sin(w.phase) * 6.5 * recoil;
+          const midX = (w.ax + w.tx) * 0.5 + sway;
+          const midY = (w.ay + w.ty) * 0.5 + w.sag * recoil;
+
+          webCtx.save();
+          webCtx.lineCap = "round";
+
+          // Multi-strand catenary main silk tether
+          webCtx.strokeStyle = isNox ? "rgba(15, 23, 42, 0.25)" : "rgba(255, 255, 255, 0.25)";
+          webCtx.lineWidth = 3.6;
+          webCtx.beginPath();
+          webCtx.moveTo(w.ax, w.ay);
+          webCtx.quadraticCurveTo(midX, midY, w.tx, w.ty);
+          webCtx.stroke();
+
+          webCtx.strokeStyle = isNox ? "#0284c7" : "#f8fafc";
+          webCtx.lineWidth = 2.0;
+          webCtx.beginPath();
+          webCtx.moveTo(w.ax, w.ay);
+          webCtx.quadraticCurveTo(midX, midY, w.tx, w.ty);
+          webCtx.stroke();
+
+          webCtx.strokeStyle = "rgba(244, 63, 94, 0.78)";
+          webCtx.lineWidth = 1.25;
+          webCtx.beginPath();
+          webCtx.moveTo(w.ax + 3, w.ay);
+          webCtx.quadraticCurveTo(midX + 4, midY - 2, w.tx + 2, w.ty);
+          webCtx.stroke();
+
+          // Radial spokes & multi-ring cross-tie catenary silk arcs
+          const rNow = w.radius * recoil;
+          const spokes = 12;
+          const rings = 4;
+
+          webCtx.strokeStyle = isNox ? "rgba(15, 23, 42, 0.24)" : "rgba(255, 255, 255, 0.24)";
+          webCtx.lineWidth = 3.0;
+          for (let s = 0; s < spokes; s++) {
+            const ang = (s / spokes) * Math.PI * 2 + (prefersReducedMotion ? 0 : Math.sin(w.phase * 0.45) * 0.04);
+            webCtx.beginPath();
+            webCtx.moveTo(w.tx, w.ty);
+            webCtx.lineTo(w.tx + Math.cos(ang) * rNow, w.ty + Math.sin(ang) * rNow);
+            webCtx.stroke();
+          }
+
+          webCtx.strokeStyle = isNox ? "#0369a1" : "#f8fafc";
+          webCtx.lineWidth = 1.65;
+          for (let s = 0; s < spokes; s++) {
+            const ang = (s / spokes) * Math.PI * 2 + (prefersReducedMotion ? 0 : Math.sin(w.phase * 0.45) * 0.04);
+            webCtx.beginPath();
+            webCtx.moveTo(w.tx, w.ty);
+            webCtx.lineTo(w.tx + Math.cos(ang) * rNow, w.ty + Math.sin(ang) * rNow);
+            webCtx.stroke();
+          }
+
+          for (let r = 1; r <= rings; r++) {
+            const frac = r / rings;
+            const ringRad = rNow * frac;
+            webCtx.strokeStyle =
+              r % 2 === 0
+                ? isNox
+                  ? "rgba(2, 132, 199, 0.9)"
+                  : "rgba(224, 242, 254, 0.95)"
+                : "rgba(244, 63, 94, 0.82)";
+            webCtx.lineWidth = 1.45;
+            webCtx.beginPath();
+            for (let s = 0; s <= spokes; s++) {
+              const idxA = s % spokes;
+              const idxB = (s + 1) % spokes;
+              const angA = (idxA / spokes) * Math.PI * 2 + (prefersReducedMotion ? 0 : Math.sin(w.phase * 0.45) * 0.04);
+              const angB = (idxB / spokes) * Math.PI * 2 + (prefersReducedMotion ? 0 : Math.sin(w.phase * 0.45) * 0.04);
+              const px = w.tx + Math.cos(angA) * ringRad;
+              const py = w.ty + Math.sin(angA) * ringRad;
+              const nx = w.tx + Math.cos(angB) * ringRad;
+              const ny = w.ty + Math.sin(angB) * ringRad;
+              const midAng = (angA + angB) * 0.5;
+              const sagArc = (5.2 * frac + (prefersReducedMotion ? 0 : Math.sin(w.phase * 1.3 + s + r) * 2.2)) * recoil;
+              const cx = (px + nx) * 0.5 + Math.cos(midAng) * sagArc;
+              const cy = (py + ny) * 0.5 + Math.sin(midAng) * sagArc;
+              if (s === 0) {
+                webCtx.moveTo(px, py);
+              }
+              webCtx.quadraticCurveTo(cx, cy, nx, ny);
+            }
+            webCtx.stroke();
+          }
+
+          // Recoil & outer silk ring
+          webCtx.strokeStyle = isNox ? "rgba(225, 29, 72, 0.58)" : "rgba(255, 255, 255, 0.62)";
+          webCtx.lineWidth = 1.5;
+          webCtx.beginPath();
+          webCtx.arc(w.tx, w.ty, rNow * 1.04, 0, Math.PI * 2);
+          webCtx.stroke();
+
+          // Anchor & impact hubs
+          webCtx.fillStyle = "#ffffff";
+          webCtx.beginPath();
+          webCtx.arc(w.ax, w.ay, 4.2, 0, Math.PI * 2);
+          webCtx.fill();
+
+          webCtx.fillStyle = "#f43f5e";
+          webCtx.strokeStyle = "#ffffff";
+          webCtx.lineWidth = 1.8;
+          webCtx.beginPath();
+          webCtx.arc(w.tx, w.ty, 5.8, 0, Math.PI * 2);
+          webCtx.fill();
+          webCtx.stroke();
+
+          webCtx.restore();
+        }
+      }
+
+      // High-DPI Foreground Realm Kinematics Simulation (#creature-canvas)
+      const sim = {
+        time: 0,
+        wizards: [
+          { speed: 122, yRatio: 0.25, amp: 20, phase: 0.0, scale: 0.9, robe: "#1e3a8a", hat: "#2563eb", scarf: "#facc15" },
+          { speed: 96, yRatio: 0.36, amp: 18, phase: 2.1, scale: 0.8, robe: "#312e81", hat: "#6366f1", scarf: "#38bdf8" },
+          { speed: 140, yRatio: 0.47, amp: 20, phase: 4.2, scale: 0.72, robe: "#0f172a", hat: "#3b82f6", scarf: "#f59e0b" }
+        ],
+        sparks: [],
+        snitchCycle: 0,
+        snitchChimeDone: false,
+        udCycle: 0,
+        demoCrawlPhase: 0,
+        banishParticles: [],
+        spores: [],
+        pinkSweepCycle: 0,
+        chasePhase: 0,
+        shaunPhase: 0,
+        toonParticles: []
+      };
+
+      function initUpsideSpores() {
+        sim.spores = [];
+        const count = 42;
+        for (let i = 0; i < count; i++) {
+          sim.spores.push({
+            x: Math.random() * viewW,
+            y: Math.random() * viewH,
+            r: 1.2 + Math.random() * 2.4,
+            vx: (Math.random() - 0.5) * 18,
+            vy: -10 - Math.random() * 20,
+            alpha: 0.25 + Math.random() * 0.55
+          });
+        }
+      }
+
+      function resetSim() {
+        sim.time = 0;
+        sim.sparks = [];
+        sim.snitchCycle = 0;
+        sim.snitchChimeDone = false;
+        sim.udCycle = 0;
+        sim.demoCrawlPhase = 0;
+        sim.banishParticles = [];
+        sim.pinkSweepCycle = 0;
+        sim.chasePhase = 0;
+        sim.shaunPhase = 0;
+        sim.toonParticles = [];
+        initUpsideSpores();
+        if (svgMotionGroup) {
+          svgMotionGroup.setAttribute("transform", "translate(340, 27)");
+        }
+        if (svgPulseNode) {
+          svgPulseNode.setAttribute("r", "6");
+        }
+      }
+
+      function drawCastleTowers() {
+        const baseY = Math.min(viewH - 12, Math.max(240, viewH * 0.88));
+        ctx.save();
+        ctx.fillStyle = "rgba(9, 17, 34, 0.72)";
+        ctx.beginPath();
+        ctx.moveTo(0, viewH);
+        ctx.lineTo(0, baseY - 26);
+        ctx.lineTo(viewW * 0.16, baseY - 38);
+        ctx.lineTo(viewW * 0.22, baseY - 96);
+        ctx.lineTo(viewW * 0.26, baseY - 138);
+        ctx.lineTo(viewW * 0.30, baseY - 96);
+        ctx.lineTo(viewW * 0.45, baseY - 54);
+        ctx.lineTo(viewW * 0.62, baseY - 32);
+        ctx.lineTo(viewW * 0.74, baseY - 108);
+        ctx.lineTo(viewW * 0.78, baseY - 152);
+        ctx.lineTo(viewW * 0.82, baseY - 108);
+        ctx.lineTo(viewW, baseY - 46);
+        ctx.lineTo(viewW, viewH);
+        ctx.closePath();
+        ctx.fill();
+
+        // Warm lit castle windows
+        ctx.fillStyle = "rgba(250, 204, 21, 0.36)";
+        const winPts = [
+          [viewW * 0.255, baseY - 82],
+          [viewW * 0.265, baseY - 68],
+          [viewW * 0.775, baseY - 92],
+          [viewW * 0.785, baseY - 76]
+        ];
+        for (const [wx, wy] of winPts) {
+          ctx.fillRect(wx, wy, 4, 7);
+        }
+        ctx.restore();
+      }
+
+      function drawBroomstickWizard(x, y, pitch, scale, robeColor, hatColor, scarfColor) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(pitch);
+        ctx.scale(scale, scale);
+
+        ctx.strokeStyle = "#b45309";
+        ctx.lineWidth = 4;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.moveTo(-34, 8);
+        ctx.lineTo(24, 6);
+        ctx.stroke();
+
+        ctx.fillStyle = "#d97706";
+        ctx.beginPath();
+        ctx.moveTo(-32, 8);
+        ctx.lineTo(-44, 1);
+        ctx.lineTo(-42, 15);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = robeColor;
+        ctx.beginPath();
+        ctx.moveTo(-10, 6);
+        ctx.lineTo(10, 6);
+        ctx.lineTo(5, -18);
+        ctx.lineTo(-5, -18);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.strokeStyle = scarfColor;
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(-2, -16);
+        ctx.lineTo(-14, -13);
+        ctx.stroke();
+
+        ctx.fillStyle = "#fde68a";
+        ctx.beginPath();
+        ctx.arc(0, -23, 6.2, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = hatColor;
+        ctx.beginPath();
+        ctx.moveTo(-10, -26);
+        ctx.lineTo(10, -26);
+        ctx.lineTo(1, -44);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.strokeStyle = "#fef08a";
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.moveTo(8, -11);
+        ctx.lineTo(22, -19);
+        ctx.stroke();
+
+        ctx.fillStyle = "#fde047";
+        ctx.beginPath();
+        ctx.arc(23, -20, 2.8, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.restore();
+      }
+
+      // Hogwarts: Seeker chasing and catching the Golden Snitch amidst flying broomstick wizards over castle towers
+      function drawHogwarts(dt) {
+        drawCastleTowers();
+
+        if (!prefersReducedMotion) {
+          sim.snitchCycle = (sim.snitchCycle + dt * 0.15) % 1;
+        }
+        const cycle = prefersReducedMotion ? 0.68 : sim.snitchCycle;
+        const spanW = viewW + 180;
+
+        for (let i = 0; i < sim.wizards.length; i++) {
+          const w = sim.wizards[i];
+          const progress = (((sim.time * w.speed + w.phase * 110) % spanW) + spanW) % spanW;
+          const wx = progress - 90;
+          const wave = sim.time * 2.4 + w.phase;
+          const wy = Math.max(150, viewH * w.yRatio) + Math.sin(wave) * w.amp;
+          const pitch = Math.cos(wave) * 0.18;
+
+          drawBroomstickWizard(wx, wy, pitch, w.scale, w.robe, w.hat, w.scarf);
+
+          if (!prefersReducedMotion && Math.random() < dt * 20) {
+            const tipX = wx + Math.cos(pitch) * (23 * w.scale) - Math.sin(pitch) * (-20 * w.scale);
+            const tipY = wy + Math.sin(pitch) * (23 * w.scale) + Math.cos(pitch) * (-20 * w.scale);
+            sim.sparks.push({
+              x: tipX,
+              y: tipY,
+              vx: -24 - Math.random() * 42,
+              vy: (Math.random() - 0.5) * 38,
+              life: 0.55,
+              maxLife: 0.55,
+              gold: i % 2 === 0
+            });
+            if (sim.sparks.length > 120) sim.sparks.shift();
+          }
+        }
+
+        const baseSeekerX = Math.max(104, Math.min(viewW * 0.42, viewW * 0.28));
+        const baseSeekerY = Math.max(210, Math.min(viewH * 0.62, viewH * 0.56));
+
+        let snitchX = baseSeekerX + 170;
+        let snitchY = baseSeekerY - 26;
+        let seekerX = baseSeekerX;
+        let seekerY = baseSeekerY;
+        let seekerPitch = -0.14;
+        let caught = false;
+
+        if (cycle < 0.62) {
+          const p = cycle / 0.62;
+          snitchX = baseSeekerX + 170 + Math.sin(p * Math.PI * 3) * Math.min(125, viewW * 0.18);
+          snitchY = baseSeekerY - 22 + Math.cos(p * Math.PI * 4) * 38;
+          seekerX = baseSeekerX + p * Math.min(145, viewW * 0.22);
+          seekerY = baseSeekerY + Math.sin(p * Math.PI * 2) * 22 - p * 14;
+          seekerPitch = Math.atan2(snitchY - seekerY, Math.max(40, snitchX - seekerX)) * 0.65;
+          sim.snitchChimeDone = false;
+        } else if (cycle < 0.84) {
+          caught = true;
+          const bankP = (cycle - 0.62) / 0.22;
+          seekerX = baseSeekerX + Math.min(145, viewW * 0.22) + bankP * 64;
+          seekerY = baseSeekerY - 14 - Math.sin(bankP * Math.PI) * 28;
+          seekerPitch = -0.35 + bankP * 0.25;
+          snitchX = seekerX + 24;
+          snitchY = seekerY - 22;
+
+          if (!sim.snitchChimeDone && !prefersReducedMotion) {
+            sim.snitchChimeDone = true;
+            realmAudio.chime(987.77, 0.16, "triangle");
+            for (let k = 0; k < 20; k++) {
+              const ang = (k / 20) * Math.PI * 2;
+              const spd = 45 + Math.random() * 120;
+              sim.sparks.push({
+                x: snitchX,
+                y: snitchY,
+                vx: Math.cos(ang) * spd,
+                vy: Math.sin(ang) * spd - 18,
+                life: 0.72,
+                maxLife: 0.72,
+                gold: true
+              });
+            }
+          }
+        } else {
+          const resetP = (cycle - 0.84) / 0.16;
+          seekerX = baseSeekerX + Math.min(145, viewW * 0.22) + 64 - resetP * 64;
+          seekerY = baseSeekerY - 14 + resetP * 14;
+          seekerPitch = -0.1 * (1 - resetP);
+          snitchX = seekerX + 24 + resetP * 146;
+          snitchY = seekerY - 22 + Math.sin(resetP * Math.PI) * 16;
+        }
+
+        drawBroomstickWizard(seekerX, seekerY, seekerPitch, 1.06, "#7f1d1d", "#991b1b", "#facc15");
+
+        // Fluttering Golden Snitch
+        ctx.save();
+        ctx.translate(snitchX, snitchY);
+        const flap = prefersReducedMotion ? 0.5 : Math.sin(sim.time * 38) * 0.75;
+
+        ctx.strokeStyle = "rgba(254, 249, 195, 0.92)";
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.moveTo(-3, -2);
+        ctx.quadraticCurveTo(-18, -16 - flap * 10, -24, -6 + flap * 8);
+        ctx.moveTo(3, -2);
+        ctx.quadraticCurveTo(18, -16 - flap * 10, 24, -6 + flap * 8);
+        ctx.stroke();
+
+        ctx.fillStyle = "#facc15";
+        ctx.strokeStyle = "#fef08a";
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.arc(0, 0, caught ? 6.4 : 5.4, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+
+        for (let i = sim.sparks.length - 1; i >= 0; i--) {
+          const sp = sim.sparks[i];
+          if (!prefersReducedMotion) {
+            sp.x += sp.vx * dt;
+            sp.y += sp.vy * dt;
+            sp.life -= dt;
+          }
+          if (sp.life <= 0) {
+            sim.sparks.splice(i, 1);
+            continue;
+          }
+          const alpha = Math.max(0, sp.life / sp.maxLife);
+          ctx.fillStyle = sp.gold
+            ? `rgba(250, 204, 21, ${alpha.toFixed(2)})`
+            : `rgba(56, 189, 248, ${alpha.toFixed(2)})`;
+          ctx.beginPath();
+          ctx.arc(sp.x, sp.y, 2.8 * alpha + 0.7, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      // Upside Down: Eleven telekinetically lifting and banishing a Demogorgon in eerie red-lit rift energy
+      function drawUpsideDown(dt) {
+        if (sim.spores.length === 0) {
+          initUpsideSpores();
+        }
+
+        // Drifting Upside Down spores
+        for (let i = 0; i < sim.spores.length; i++) {
+          const sp = sim.spores[i];
+          if (!prefersReducedMotion) {
+            sp.x += (sp.vx + Math.sin(sim.time * 1.4 + i) * 8) * dt;
+            sp.y += sp.vy * dt;
+            if (sp.y < -12) {
+              sp.y = viewH + 12;
+              sp.x = Math.random() * viewW;
+            }
+            if (sp.x < -12) sp.x = viewW + 12;
+            if (sp.x > viewW + 12) sp.x = -12;
+          }
+          ctx.fillStyle = `rgba(226, 232, 240, ${sp.alpha.toFixed(2)})`;
+          ctx.beginPath();
+          ctx.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        if (!prefersReducedMotion) {
+          sim.udCycle = (sim.udCycle + dt) % 8.4;
+          sim.demoCrawlPhase += dt * 11;
+        }
+        const c = prefersReducedMotion ? 4.4 : sim.udCycle;
+
+        const elevenX = Math.max(64, Math.min(viewW * 0.22, 132));
+        const elevenY = Math.min(viewH - 72, Math.max(250, viewH * 0.72));
+
+        let liftProgress = 0;
+        let channeling = false;
+        let demoAlpha = 1;
+        let demoVisible = true;
+        let banishing = false;
+
+        if (c < 2.2) {
+          liftProgress = 0;
+          channeling = false;
+        } else if (c < 5.2) {
+          channeling = true;
+          liftProgress = Math.min(1, (c - 2.2) / 2.2);
+        } else if (c < 6.2) {
+          channeling = true;
+          liftProgress = 1;
+        } else if (c < 7.4) {
+          channeling = true;
+          liftProgress = 1;
+          banishing = true;
+          demoAlpha = Math.max(0, 1 - (c - 6.2) / 1.2);
+          demoVisible = demoAlpha > 0.02;
+        } else {
+          channeling = false;
+          liftProgress = 0;
+          demoVisible = false;
+        }
+
+        const crawlT = Math.min(1, c / 2.2);
+        const startDemoX = Math.min(viewW - 86, Math.max(240, viewW * 0.68));
+        const startDemoY = Math.min(viewH - 64, Math.max(260, viewH * 0.82));
+        const endCrawlX = Math.max(195, Math.min(viewW - 120, viewW * 0.44));
+        const endCrawlY = Math.max(220, Math.min(viewH - 72, viewH * 0.68));
+
+        const diagAngle = Math.atan2(endCrawlY - startDemoY, endCrawlX - startDemoX);
+        const demoX = startDemoX + (endCrawlX - startDemoX) * crawlT;
+        const baseDemoY = startDemoY + (endCrawlY - startDemoY) * crawlT;
+        const demoY =
+          baseDemoY -
+          liftProgress * Math.min(145, viewH * 0.26) +
+          (liftProgress > 0 && !prefersReducedMotion ? Math.sin(sim.time * 8) * 7 * liftProgress : 0);
+
+        // Red-lit rift energy & lightning bolts during telekinetic channel
+        if (channeling && !prefersReducedMotion) {
+          const boltPulse = 0.5 + 0.5 * Math.sin(sim.time * 24);
+          ctx.save();
+          ctx.strokeStyle = `rgba(244, 63, 94, ${(0.5 + boltPulse * 0.45).toFixed(2)})`;
+          ctx.lineWidth = 2.4;
+          ctx.beginPath();
+          const startX = elevenX + 25;
+          const startY = elevenY - 24;
+          const midX = (startX + demoX) * 0.5;
+          const midY = (startY + demoY) * 0.5 + Math.sin(sim.time * 32) * 18;
+          ctx.moveTo(startX, startY);
+          ctx.lineTo(midX, midY);
+          ctx.lineTo(demoX - 10, demoY - 8);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Eleven with telekinetic aura
+        ctx.save();
+        ctx.translate(elevenX, elevenY);
+
+        if (channeling) {
+          const auraR = 34 + Math.sin(sim.time * 12) * 6;
+          const grad = ctx.createRadialGradient(12, -16, 2, 12, -16, auraR);
+          grad.addColorStop(0, "rgba(244, 63, 94, 0.58)");
+          grad.addColorStop(0.65, "rgba(168, 85, 247, 0.26)");
+          grad.addColorStop(1, "rgba(168, 85, 247, 0)");
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(12, -16, auraR, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        ctx.strokeStyle = "#e2e8f0";
+        ctx.lineWidth = 4.5;
+        ctx.beginPath();
+        ctx.moveTo(-4, 4);
+        ctx.lineTo(-6, 22);
+        ctx.moveTo(4, 4);
+        ctx.lineTo(6, 22);
+        ctx.stroke();
+
+        ctx.fillStyle = "#38bdf8";
+        ctx.beginPath();
+        ctx.moveTo(-9, 6);
+        ctx.lineTo(9, 6);
+        ctx.lineTo(7, -16);
+        ctx.lineTo(-7, -16);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = "#fde68a";
+        ctx.beginPath();
+        ctx.arc(0, -23, 7, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "#451a03";
+        ctx.beginPath();
+        ctx.arc(0, -24.5, 7.2, Math.PI * 0.95, Math.PI * 2.05);
+        ctx.fill();
+
+        ctx.strokeStyle = "#fde68a";
+        ctx.lineWidth = 3.5;
+        ctx.beginPath();
+        ctx.moveTo(6, -12);
+        ctx.lineTo(25, channeling ? -24 : -10);
+        ctx.stroke();
+        ctx.restore();
+
+        if (banishing && !prefersReducedMotion && Math.random() < dt * 65) {
+          sim.banishParticles.push({
+            x: demoX + (Math.random() - 0.5) * 46,
+            y: demoY - 8 + (Math.random() - 0.5) * 36,
+            vx: (Math.random() - 0.3) * 120,
+            vy: -35 - Math.random() * 90,
+            life: 0.75,
+            maxLife: 0.75,
+            violet: Math.random() < 0.45
+          });
+          if (sim.banishParticles.length > 95) sim.banishParticles.shift();
+        }
+
+        if (demoVisible) {
+          const crawlSwing = liftProgress > 0.15 || prefersReducedMotion ? 0 : Math.sin(sim.demoCrawlPhase) * 8.5;
+          const bodyPitch = liftProgress > 0.1 ? -0.22 * liftProgress : diagAngle * 0.55;
+
+          ctx.save();
+          ctx.translate(demoX, demoY);
+          ctx.rotate(bodyPitch);
+          ctx.globalAlpha = demoAlpha;
+
+          ctx.strokeStyle = "#881337";
+          ctx.lineWidth = 5;
+          ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.moveTo(-12, 6);
+          ctx.lineTo(-22 - crawlSwing, 22);
+          ctx.moveTo(8, 6);
+          ctx.lineTo(16 + crawlSwing, 22);
+          ctx.moveTo(-6, -4);
+          ctx.lineTo(-18 + crawlSwing * 0.7, -18);
+          ctx.moveTo(10, -4);
+          ctx.lineTo(22 - crawlSwing * 0.7, -18);
+          ctx.stroke();
+
+          ctx.fillStyle = "#4c0519";
+          ctx.beginPath();
+          ctx.ellipse(0, 2, 20, 12, -0.15, 0, Math.PI * 2);
+          ctx.fill();
+
+          const hx = -18;
+          const hy = -6;
+          const petalCount = 5;
+          for (let p = 0; p < petalCount; p++) {
+            const ang = -Math.PI * 0.85 + (p / (petalCount - 1)) * Math.PI * 0.7;
+            ctx.fillStyle = p % 2 === 0 ? "#be123c" : "#f43f5e";
+            ctx.beginPath();
+            ctx.moveTo(hx, hy);
+            ctx.lineTo(hx + Math.cos(ang - 0.24) * 18, hy + Math.sin(ang - 0.24) * 18);
+            ctx.lineTo(hx + Math.cos(ang + 0.24) * 18, hy + Math.sin(ang + 0.24) * 18);
+            ctx.closePath();
+            ctx.fill();
+          }
+
+          ctx.fillStyle = "#ffe4e6";
+          ctx.beginPath();
+          ctx.arc(hx - 2, hy, 4.2, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.restore();
+        }
+
+        for (let i = sim.banishParticles.length - 1; i >= 0; i--) {
+          const pt = sim.banishParticles[i];
+          if (!prefersReducedMotion) {
+            pt.x += pt.vx * dt;
+            pt.y += pt.vy * dt;
+            pt.life -= dt;
+          }
+          if (pt.life <= 0) {
+            sim.banishParticles.splice(i, 1);
+            continue;
+          }
+          const alpha = Math.max(0, pt.life / pt.maxLife);
+          ctx.fillStyle = pt.violet
+            ? `rgba(192, 132, 252, ${alpha.toFixed(2)})`
+            : `rgba(251, 113, 133, ${alpha.toFixed(2)})`;
+          ctx.beginPath();
+          ctx.arc(pt.x, pt.y, 3.4 * alpha + 0.8, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      // 90's Cartoon World: Pink Panther painting across the screen with a pink paint roller,
+      // Tom and Jerry as always trying to catch each other, and Shaun the Sheep walking, chilling/resting ('z z Z'), and walking again
+      function drawCartoons(dt) {
+        if (!prefersReducedMotion) {
+          sim.pinkSweepCycle = (sim.pinkSweepCycle + dt * 0.28) % 1;
+          sim.chasePhase += dt * 8.2;
+          sim.shaunPhase += dt * 2.2;
+        }
+
+        // 1) Pink Panther painting across the screen with a pink paint roller
+        const sweepT = prefersReducedMotion ? 0.58 : sim.pinkSweepCycle;
+        const bandHeight = Math.max(108, Math.min(160, viewH * 0.2));
+        const bandTop = Math.max(116, Math.min(viewH * 0.36 - bandHeight * 0.3, 152));
+        const rollerX = Math.max(76, Math.min(viewW - 76, sweepT * (viewW + 170) - 85));
+        const rollerY = bandTop + bandHeight * 0.52;
+
+        ctx.save();
+        const pinkGrad = ctx.createLinearGradient(0, bandTop, viewW, bandTop + bandHeight);
+        pinkGrad.addColorStop(0, "rgba(244, 114, 182, 0.28)");
+        pinkGrad.addColorStop(0.65, "rgba(236, 72, 153, 0.42)");
+        pinkGrad.addColorStop(1, "rgba(244, 114, 182, 0.16)");
+        ctx.fillStyle = pinkGrad;
+        ctx.fillRect(0, bandTop, Math.max(0, rollerX), bandHeight);
+
+        ctx.fillStyle = "rgba(236, 72, 153, 0.56)";
+        const dripCount = 9;
+        for (let d = 0; d < dripCount; d++) {
+          const dx = ((d + 0.5) / dripCount) * Math.max(36, rollerX - 24);
+          const dripLen = 10 + ((Math.sin(sim.time * 2.3 + d * 1.7) + 1) * 0.5) * 22;
+          ctx.beginPath();
+          ctx.roundRect(dx - 3, bandTop + bandHeight - 2, 6, dripLen, 3);
+          ctx.fill();
+        }
+
+        ctx.save();
+        ctx.translate(rollerX, rollerY);
+        ctx.fillStyle = "#f472b6";
+        ctx.strokeStyle = "#831843";
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.roundRect(-10, -25, 20, 50, 7);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.strokeStyle = "#e2e8f0";
+        ctx.lineWidth = 3.2;
+        ctx.beginPath();
+        ctx.moveTo(0, 25);
+        ctx.lineTo(-16, 39);
+        ctx.lineTo(-32, 35);
+        ctx.stroke();
+        ctx.restore();
+
+        const pantherBob = prefersReducedMotion ? 0 : Math.sin(sim.time * 7.2) * 4.5;
+        const pantherX = Math.max(66, rollerX - 48);
+        const pantherY = rollerY + 8 + pantherBob;
+        ctx.save();
+        ctx.translate(pantherX, pantherY);
+
+        ctx.strokeStyle = "#f472b6";
+        ctx.lineWidth = 4.2;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.moveTo(-14, 10);
+        ctx.bezierCurveTo(
+          -42,
+          2 + Math.sin(sim.time * 4.2) * 7,
+          -62,
+          -20 + Math.cos(sim.time * 4.2) * 7,
+          -68,
+          -34
+        );
+        ctx.stroke();
+
+        ctx.strokeStyle = "#f472b6";
+        ctx.lineWidth = 3.2;
+        ctx.beginPath();
+        ctx.arc(-71, -37, 4.5, 0.2 * Math.PI, 1.85 * Math.PI);
+        ctx.stroke();
+
+        const stride = prefersReducedMotion ? 4 : Math.sin(sim.time * 7.2) * 9.5;
+        ctx.strokeStyle = "#f472b6";
+        ctx.lineWidth = 3.5;
+        ctx.beginPath();
+        ctx.moveTo(-10, 13);
+        ctx.lineTo(-15 - stride, 35);
+        ctx.moveTo(6, 13);
+        ctx.lineTo(12 + stride, 35);
+        ctx.stroke();
+
+        ctx.fillStyle = "#f472b6";
+        ctx.beginPath();
+        ctx.ellipse(-2, 4, 18, 9.2, -0.18, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.moveTo(6, -2);
+        ctx.quadraticCurveTo(12, -16, 15, -23);
+        ctx.lineTo(33, -18.5);
+        ctx.quadraticCurveTo(36, -12, 27, -10);
+        ctx.lineTo(14, -11);
+        ctx.lineTo(10, 2);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = "#db2777";
+        ctx.beginPath();
+        ctx.ellipse(32.5, -14.5, 2.5, 2.2, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "#f472b6";
+        ctx.beginPath();
+        ctx.moveTo(13, -22);
+        ctx.lineTo(9.5, -34);
+        ctx.lineTo(18, -23.5);
+        ctx.moveTo(19, -22);
+        ctx.lineTo(23.5, -34);
+        ctx.lineTo(24.5, -20.5);
+        ctx.fill();
+
+        ctx.fillStyle = "#fde047";
+        ctx.beginPath();
+        ctx.ellipse(17, -17.5, 3.8, 2.5, -0.08, 0, Math.PI * 2);
+        ctx.ellipse(23.5, -16.5, 3.8, 2.5, -0.08, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "#0f172a";
+        ctx.beginPath();
+        ctx.arc(18, -17.2, 1.35, 0, Math.PI * 2);
+        ctx.arc(24.5, -16.2, 1.35, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.restore();
+        ctx.restore();
+
+        if (!prefersReducedMotion && Math.random() < dt * 24) {
+          sim.toonParticles.push({
+            x: rollerX,
+            y: bandTop + Math.random() * bandHeight,
+            vx: -28 - Math.random() * 50,
+            vy: 24 + Math.random() * 60,
+            life: 0.62,
+            maxLife: 0.62
+          });
+          if (sim.toonParticles.length > 110) sim.toonParticles.shift();
+        }
+
+        // 2) Tom and Jerry as always trying to catch each other
+        const laneCenterY = Math.min(viewH - 72, Math.max(265, viewH * 0.78));
+        const chaseSpan = Math.max(120, Math.min(viewW * 0.42, 240));
+        const chaseCenterX = Math.max(115, Math.min(viewW * 0.34, 230));
+        const leadOsc = prefersReducedMotion ? 0.3 : Math.sin(sim.time * 1.35);
+
+        const jerryX = chaseCenterX + leadOsc * chaseSpan;
+        const jerryY = laneCenterY - 8 - (prefersReducedMotion ? 0 : Math.abs(Math.sin(sim.chasePhase * 1.4)) * 12);
+
+        const tomTargetX = jerryX - 54 - Math.sin(sim.time * 2.1) * 16;
+        const tomX = Math.max(46, tomTargetX);
+        const tomY =
+          laneCenterY +
+          (prefersReducedMotion ? 0 : Math.cos(sim.chasePhase * 0.9) * 11) -
+          (prefersReducedMotion ? 0 : Math.abs(Math.sin(sim.chasePhase)) * 14);
+
+        ctx.save();
+        ctx.translate(tomX, tomY);
+
+        ctx.strokeStyle = "#64748b";
+        ctx.lineWidth = 3.6;
+        ctx.beginPath();
+        ctx.moveTo(-16, 4);
+        ctx.quadraticCurveTo(-36, -12 + Math.sin(sim.chasePhase) * 9, -42, -24);
+        ctx.stroke();
+
+        const tomLeg = prefersReducedMotion ? 5 : Math.sin(sim.chasePhase) * 11;
+        ctx.strokeStyle = "#475569";
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(-6, 10);
+        ctx.lineTo(-6 - tomLeg, 22);
+        ctx.moveTo(8, 10);
+        ctx.lineTo(8 + tomLeg, 22);
+        ctx.stroke();
+
+        ctx.fillStyle = "#64748b";
+        ctx.beginPath();
+        ctx.ellipse(0, 2, 17.5, 11, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "#e2e8f0";
+        ctx.beginPath();
+        ctx.ellipse(4, 3, 9.5, 7, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "#64748b";
+        ctx.beginPath();
+        ctx.arc(14, -10, 10.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "#f1f5f9";
+        ctx.beginPath();
+        ctx.ellipse(21, -8, 5.5, 4, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "#64748b";
+        ctx.beginPath();
+        ctx.moveTo(9, -18);
+        ctx.lineTo(7, -28);
+        ctx.lineTo(14, -20);
+        ctx.moveTo(16, -18);
+        ctx.lineTo(20, -28);
+        ctx.lineTo(21, -18);
+        ctx.fill();
+
+        ctx.fillStyle = "#fef08a";
+        ctx.beginPath();
+        ctx.arc(16, -12, 3.5, 0, Math.PI * 2);
+        ctx.arc(21, -12, 3.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "#0f172a";
+        ctx.beginPath();
+        ctx.arc(17, -12, 1.5, 0, Math.PI * 2);
+        ctx.arc(22, -12, 1.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        ctx.save();
+        ctx.translate(jerryX, jerryY);
+
+        ctx.strokeStyle = "#d97706";
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.moveTo(-10, 2);
+        ctx.quadraticCurveTo(-22, -6 + Math.cos(sim.chasePhase * 1.4) * 6, -26, -14);
+        ctx.stroke();
+
+        const jerryLeg = prefersReducedMotion ? 4 : Math.cos(sim.chasePhase * 1.4) * 7.5;
+        ctx.strokeStyle = "#b45309";
+        ctx.lineWidth = 2.8;
+        ctx.beginPath();
+        ctx.moveTo(-4, 6);
+        ctx.lineTo(-4 - jerryLeg, 14);
+        ctx.moveTo(4, 6);
+        ctx.lineTo(4 + jerryLeg, 14);
+        ctx.stroke();
+
+        ctx.fillStyle = "#d97706";
+        ctx.beginPath();
+        ctx.ellipse(0, 1, 9.5, 6.5, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.arc(8, -5, 6.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.arc(4, -11, 4.2, 0, Math.PI * 2);
+        ctx.arc(11, -11, 4.2, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "#0f172a";
+        ctx.beginPath();
+        ctx.arc(10.5, -5.5, 1.4, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        // 3) Shaun the Sheep walking, chilling/resting ('z z Z'), and walking again
+        const shaunGroundY = Math.min(viewH - 64, Math.max(265, viewH * 0.8));
+        const shaunCycle = prefersReducedMotion ? 4.2 : (sim.time % 8.4);
+        const shaunBaseX = Math.max(130, Math.min(viewW - 150, viewW * 0.68));
+        let shaunX = shaunBaseX;
+        let shaunMode = "rest"; // "walk1" | "rest" | "walk2"
+        let shaunLegSwing = 0;
+
+        if (shaunCycle < 2.4) {
+          shaunMode = "walk1";
+          const p = shaunCycle / 2.4;
+          shaunX = shaunBaseX - 38 + p * 38;
+          shaunLegSwing = Math.sin(sim.time * 9) * 7.5;
+        } else if (shaunCycle < 5.6) {
+          shaunMode = "rest";
+          shaunX = shaunBaseX;
+          shaunLegSwing = 0;
+        } else {
+          shaunMode = "walk2";
+          const p = (shaunCycle - 5.6) / 2.8;
+          shaunX = shaunBaseX + p * 38;
+          shaunLegSwing = Math.sin(sim.time * 9) * 7.5;
+        }
+
+        const breath = prefersReducedMotion ? 0 : Math.sin(sim.time * 2.3) * 1.8;
+        const earTwitch = prefersReducedMotion ? 0 : Math.sin(sim.time * 3.1) * 0.14;
+        const blinkClosed = shaunMode === "rest" && !prefersReducedMotion && Math.sin(sim.time * 1.9) > 0.65;
+        const walkBob = shaunMode !== "rest" && !prefersReducedMotion ? Math.abs(Math.sin(sim.time * 9)) * 3.2 : 0;
+
+        ctx.save();
+        ctx.translate(shaunX, shaunGroundY - 19 - breath * 0.35 - walkBob);
+
+        ctx.fillStyle = "rgba(250, 204, 21, 0.22)";
+        ctx.beginPath();
+        ctx.ellipse(0, 20 + walkBob, 34, 7, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (shaunMode === "rest") {
+          ctx.fillStyle = "rgba(250, 204, 21, 0.92)";
+          ctx.font = "bold 13px system-ui, sans-serif";
+          const zDrift = prefersReducedMotion ? 0 : Math.sin(sim.time * 2.8) * 3.5;
+          ctx.fillText("z z Z", 14, -32 + zDrift);
+        }
+
+        ctx.strokeStyle = "#1e293b";
+        ctx.lineWidth = 3.6;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.moveTo(-8, 10);
+        ctx.lineTo(-14 - shaunLegSwing, 18);
+        ctx.moveTo(8, 10);
+        ctx.lineTo(14 + shaunLegSwing, 18);
+        ctx.stroke();
+
+        ctx.fillStyle = "#f8fafc";
+        const fleecePuffs = [
+          { x: -10, y: 0, r: 12 + breath * 0.25 },
+          { x: 0, y: -3, r: 14 + breath * 0.35 },
+          { x: 10, y: 0, r: 12 + breath * 0.25 },
+          { x: -5, y: 6, r: 11 + breath * 0.2 },
+          { x: 6, y: 6, r: 11 + breath * 0.2 },
+          { x: 13, y: -15, r: 7.5 }
+        ];
+        for (const p of fleecePuffs) {
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        ctx.fillStyle = "#1e293b";
+        ctx.beginPath();
+        ctx.ellipse(15, -6, 9, 10.5, -0.1, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.save();
+        ctx.translate(9, -11);
+        ctx.rotate(-0.5 + earTwitch);
+        ctx.beginPath();
+        ctx.ellipse(0, 0, 5.5, 2.6, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        ctx.save();
+        ctx.translate(21, -11);
+        ctx.rotate(0.5 - earTwitch);
+        ctx.beginPath();
+        ctx.ellipse(0, 0, 5.5, 2.6, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        if (blinkClosed) {
+          ctx.strokeStyle = "#f8fafc";
+          ctx.lineWidth = 1.8;
+          ctx.beginPath();
+          ctx.moveTo(11, -7);
+          ctx.lineTo(15, -7);
+          ctx.moveTo(16, -7);
+          ctx.lineTo(20, -7);
+          ctx.stroke();
+        } else {
+          ctx.fillStyle = "#ffffff";
+          ctx.beginPath();
+          ctx.arc(13, -7, 2.5, 0, Math.PI * 2);
+          ctx.arc(18, -7, 2.5, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = "#0f172a";
+          ctx.beginPath();
+          ctx.arc(13.5, -7, 1.1, 0, Math.PI * 2);
+          ctx.arc(18.5, -7, 1.1, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        ctx.strokeStyle = "#f8fafc";
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.arc(15.5, -3, 3.2, 0.1 * Math.PI, 0.9 * Math.PI);
+        ctx.stroke();
+
+        ctx.restore();
+
+        for (let i = sim.toonParticles.length - 1; i >= 0; i--) {
+          const pt = sim.toonParticles[i];
+          if (!prefersReducedMotion) {
+            pt.x += pt.vx * dt;
+            pt.y += pt.vy * dt;
+            pt.vy += 120 * dt;
+            pt.life -= dt;
+          }
+          if (pt.life <= 0) {
+            sim.toonParticles.splice(i, 1);
+            continue;
+          }
+          const alpha = Math.max(0, pt.life / pt.maxLife);
+          ctx.fillStyle = `rgba(244, 114, 182, ${alpha.toFixed(2)})`;
+          ctx.beginPath();
+          ctx.arc(pt.x, pt.y, 3 * alpha + 0.8, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      function drawWebBursts(dt) {
+        for (let i = webBursts.length - 1; i >= 0; i--) {
+          const b = webBursts[i];
+          if (!prefersReducedMotion) {
+            b.x += b.vx * dt;
+            b.y += b.vy * dt;
+            b.vy += 180 * dt;
+            b.life -= dt;
+          }
+          if (b.life <= 0) {
+            webBursts.splice(i, 1);
+            continue;
+          }
+          const alpha = Math.max(0, b.life / b.maxLife);
+          ctx.fillStyle = b.crimson
+            ? `rgba(244, 63, 94, ${alpha.toFixed(2)})`
+            : `rgba(255, 255, 255, ${alpha.toFixed(2)})`;
+          ctx.beginPath();
+          ctx.arc(b.x, b.y, 2.7 * alpha + 0.7, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      function updatePortalSvgKinematics() {
+        if (!activeRealm || !svgMotionGroup || !svgPulseNode) return;
+        const dx = prefersReducedMotion ? 0 : Math.sin(sim.time * 2.2) * 140;
+        const dy = prefersReducedMotion ? 0 : Math.cos(sim.time * 3.1) * 5;
+        const rad = prefersReducedMotion ? 6 : 5 + (Math.sin(sim.time * 5) + 1) * 2.2;
+        svgMotionGroup.setAttribute("transform", `translate(${(340 + dx).toFixed(1)}, ${(27 + dy).toFixed(1)})`);
+        svgPulseNode.setAttribute("r", rad.toFixed(1));
+      }
+
+      // dt-Clamped Animation Loop (dt <= 0.05s)
+      let lastFrameTime = performance.now();
+      function animate(now) {
+        const dt = Math.min(0.05, Math.max(0, (now - lastFrameTime) / 1000));
+        lastFrameTime = now;
+        if (!prefersReducedMotion) {
+          sim.time += dt;
+        }
+
+        renderWebCanvas(dt);
+
+        ctx.clearRect(0, 0, viewW, viewH);
+        drawWebBursts(dt);
+
+        if (activeRealm === "hogwarts") {
+          drawHogwarts(dt);
+          updatePortalSvgKinematics();
+        } else if (activeRealm === "upside") {
+          drawUpsideDown(dt);
+          updatePortalSvgKinematics();
+        } else if (activeRealm === "cartoons") {
+          drawCartoons(dt);
+          updatePortalSvgKinematics();
+        }
+
+        window.requestAnimationFrame(animate);
+      }
+      window.requestAnimationFrame(animate);
+
+      // Realm & Portal State Management
+      const REALM_META = {
+        hogwarts: {
+          bodyClass: "realm-hp",
+          card: hpCard,
+          kicker: "Hogwarts • Live Scene",
+          title: "Hogwarts",
+          happening: "Seeker chasing and catching the Golden Snitch amidst flying broomstick wizards over castle towers."
+        },
+        upside: {
+          bodyClass: "realm-ud",
+          card: udCard,
+          kicker: "Upside Down • Live Scene",
+          title: "Upside Down",
+          happening: "Eleven telekinetically lifting and banishing a Demogorgon in eerie red-lit rift energy."
+        },
+        cartoons: {
+          bodyClass: "realm-toon",
+          card: toonCard,
+          kicker: "90's Cartoon World • Live Scene",
+          title: "90's Cartoon World",
+          happening: "Pink Panther painting across the screen with a pink paint roller, Tom and Jerry as always trying to catch each other, and Shaun the Sheep walking, chilling/resting ('z z Z'), and walking again."
+        }
+      };
+
+      function syncVisualState() {
+        Object.entries(REALM_META).forEach(([key, meta]) => {
+          const isCurrent = activeRealm === key;
+          body.classList.toggle(meta.bodyClass, isCurrent);
+          if (meta.card) {
+            meta.card.setAttribute("aria-pressed", String(isCurrent));
+          }
+        });
+
+        const isSpidey = spideyActive && activeRealm === null;
+        body.classList.toggle("realm-spidey", isSpidey);
+        spideyCard.setAttribute("aria-pressed", String(isSpidey));
+      }
+
+      function enterPortalRealm(realmKey, sourceEl = null) {
+        const meta = REALM_META[realmKey];
+        if (!meta) return;
+
+        clearWebs();
+        lastFocusedElement = sourceEl || document.activeElement;
+        activeRealm = realmKey;
+        resetSim();
+
+        portalKicker.textContent = meta.kicker;
+        portalTitle.textContent = meta.title;
+        portalHappening.textContent = meta.happening;
+        portalEl.classList.add("open");
+        portalEl.setAttribute("aria-hidden", "false");
+
+        realmAudio.start(realmKey);
+        syncVisualState();
+        showToast(`Entered ${meta.title}`);
+        portalExitBtn.focus();
+      }
+
+      function shootSpideyInPlace(sourceEl = null) {
+        if (activeRealm !== null) {
+          activeRealm = null;
+          portalEl.classList.remove("open");
+          portalEl.setAttribute("aria-hidden", "true");
+          resetSim();
+        }
+
+        let tx = 96 + Math.random() * Math.max(120, viewW - 192);
+        let ty = 115 + Math.random() * Math.max(140, viewH * 0.54);
+
+        if (sourceEl && typeof sourceEl.getBoundingClientRect === "function") {
+          const rect = sourceEl.getBoundingClientRect();
+          if (rect.width > 0 && rect.height > 0) {
+            tx = rect.left + rect.width * (0.28 + Math.random() * 0.48);
+            ty = Math.max(96, Math.min(viewH - 120, rect.top - 54 + (Math.random() - 0.5) * 42));
+          }
+        }
+
+        createWebAt(tx, ty);
+        realmAudio.cueWebShot();
+        realmAudio.start("spidey");
+        showToast("🕸️ Shot silk web in Osborn Lab!");
+      }
+
+      function resetToBio(toastText = "↩ Returned to Bio.") {
+        activeRealm = null;
+        portalEl.classList.remove("open");
+        portalEl.setAttribute("aria-hidden", "true");
+        portalHappening.textContent = "";
+        realmAudio.stop();
+        clearWebs();
+        resetSim();
+        ctx.clearRect(0, 0, viewW, viewH);
+        syncVisualState();
+
+        if (lastFocusedElement && typeof lastFocusedElement.focus === "function") {
+          lastFocusedElement.focus();
+          lastFocusedElement = null;
+        }
+
+        if (toastText) {
+          showToast(toastText);
+        }
+      }
+
+      function bindCardActivation(cardEl, handler) {
+        cardEl.addEventListener("click", () => handler(cardEl));
+        cardEl.addEventListener("keydown", (evt) => {
+          if (evt.key === "Enter" || evt.key === " ") {
+            evt.preventDefault();
+            handler(cardEl);
+          }
+        });
+      }
+
+      bindCardActivation(spideyCard, (el) => shootSpideyInPlace(el));
+      bindCardActivation(hpCard, (el) => enterPortalRealm("hogwarts", el));
+      bindCardActivation(udCard, (el) => enterPortalRealm("upside", el));
+      bindCardActivation(toonCard, (el) => enterPortalRealm("cartoons", el));
+
+      shootWebBtn.addEventListener("click", (evt) => {
+        evt.stopPropagation();
+        shootSpideyInPlace(spideyCard);
       });
 
-      if (spinWebBtn) {
-        spinWebBtn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          spinWebSmart();
-          showToast('🕸️ THWIP! Silk spun & anchored onto the UI.');
-        });
-      }
-
-      if (clearWebsBtn) {
-        clearWebsBtn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          clearAllWebs();
-          showToast('✂️ Cleared all spun webs.');
-        });
-      }
-
-      /* ===================================================================
-         REALM ANIMATIONS: BROOMSTICK WIZARD & CRAWLING DEMOGORGON
-         =================================================================== */
-      let currentRealm = null;
-      let actorRafId = null;
-      let lastSparkTime = 0;
-      let lastSporeTime = 0;
-
-      function spawnParticle(x, y, color, size, vx, vy, lifeMs = 900) {
-        try {
-          if (!realmParticles) return;
-          if (realmParticles.childElementCount > 45) {
-            realmParticles.firstElementChild?.remove();
-          }
-          const dot = document.createElement('span');
-          dot.className = 'particle-dot';
-          dot.style.left = `${x}px`;
-          dot.style.top = `${y}px`;
-          dot.style.width = `${size}px`;
-          dot.style.height = `${size}px`;
-          dot.style.background = color;
-          dot.style.boxShadow = `0 0 ${size * 2.5}px ${color}`;
-          dot.style.opacity = '0.95';
-          realmParticles.appendChild(dot);
-
-          const start = performance.now();
-          function animDot(now) {
-            const p = (now - start) / lifeMs;
-            if (p >= 1) {
-              dot.remove();
-              return;
-            }
-            dot.style.transform = `translate(${(vx * p).toFixed(1)}px, ${(vy * p).toFixed(1)}px) scale(${(1 - p * 0.6).toFixed(2)})`;
-            dot.style.opacity = `${(1 - p).toFixed(2)}`;
-            requestAnimationFrame(animDot);
-          }
-          requestAnimationFrame(animDot);
-        } catch (_) {}
-      }
-
-      function buildBroomstickWizardSvg() {
-        const svgNS = 'http://www.w3.org/2000/svg';
-        const svg = document.createElementNS(svgNS, 'svg');
-        svg.setAttribute('viewBox', '0 0 180 110');
-        svg.setAttribute('width', '180');
-        svg.setAttribute('height', '110');
-        svg.style.overflow = 'visible';
-
-        // Broomstick shaft & bristles
-        const broomGroup = document.createElementNS(svgNS, 'g');
-        const shaft = document.createElementNS(svgNS, 'line');
-        shaft.setAttribute('x1', '26');
-        shaft.setAttribute('y1', '74');
-        shaft.setAttribute('x2', '156');
-        shaft.setAttribute('y2', '64');
-        shaft.setAttribute('stroke', '#92400e');
-        shaft.setAttribute('stroke-width', '5.5');
-        shaft.setAttribute('stroke-linecap', 'round');
-        broomGroup.appendChild(shaft);
-
-        const binding = document.createElementNS(svgNS, 'rect');
-        binding.setAttribute('x', '38');
-        binding.setAttribute('y', '68');
-        binding.setAttribute('width', '7');
-        binding.setAttribute('height', '9');
-        binding.setAttribute('rx', '2');
-        binding.setAttribute('fill', '#fbbf24');
-        broomGroup.appendChild(binding);
-
-        for (let i = -3; i <= 3; i++) {
-          const bristle = document.createElementNS(svgNS, 'path');
-          bristle.setAttribute('d', `M 40 ${72 + i * 1.4} Q 20 ${74 + i * 3.5} 8 ${73 + i * 4.5}`);
-          bristle.setAttribute('stroke', i % 2 === 0 ? '#d97706' : '#b45309');
-          bristle.setAttribute('stroke-width', '2.4');
-          bristle.setAttribute('fill', 'none');
-          bristle.setAttribute('stroke-linecap', 'round');
-          broomGroup.appendChild(bristle);
+      clearWebsBtn.addEventListener("click", (evt) => {
+        evt.stopPropagation();
+        clearWebs();
+        if (activeRealm === null) {
+          realmAudio.stop();
         }
+        realmAudio.cueReset();
+        showToast("Cleared webs.");
+      });
 
-        // Seated wizard: legs straddling broom, cloak, torso, head, pointed hat, wand
-        const wizGroup = document.createElementNS(svgNS, 'g');
-
-        const leg = document.createElementNS(svgNS, 'path');
-        leg.setAttribute('d', 'M 86 58 L 96 72 L 114 70');
-        leg.setAttribute('stroke', '#1e293b');
-        leg.setAttribute('stroke-width', '6');
-        leg.setAttribute('stroke-linecap', 'round');
-        leg.setAttribute('stroke-linejoin', 'round');
-        leg.setAttribute('fill', 'none');
-        wizGroup.appendChild(leg);
-
-        const boot = document.createElementNS(svgNS, 'circle');
-        boot.setAttribute('cx', '115');
-        boot.setAttribute('cy', '70');
-        boot.setAttribute('r', '3.5');
-        boot.setAttribute('fill', '#451a03');
-        wizGroup.appendChild(boot);
-
-        const cloak = document.createElementNS(svgNS, 'path');
-        cloak.setAttribute('d', 'M 76 36 L 100 36 L 106 64 L 68 65 Z');
-        cloak.setAttribute('fill', '#111827');
-        cloak.setAttribute('stroke', '#34d399');
-        cloak.setAttribute('stroke-width', '1.4');
-        wizGroup.appendChild(cloak);
-
-        const scarf = document.createElementNS(svgNS, 'path');
-        scarf.setAttribute('d', 'M 80 37 L 95 37 L 98 44 L 78 44 Z');
-        scarf.setAttribute('fill', '#dc2626');
-        wizGroup.appendChild(scarf);
-
-        const head = document.createElementNS(svgNS, 'circle');
-        head.setAttribute('cx', '88');
-        head.setAttribute('cy', '27');
-        head.setAttribute('r', '8.5');
-        head.setAttribute('fill', '#fde68a');
-        wizGroup.appendChild(head);
-
-        const eye = document.createElementNS(svgNS, 'circle');
-        eye.setAttribute('cx', '91.5');
-        eye.setAttribute('cy', '26.5');
-        eye.setAttribute('r', '1.4');
-        eye.setAttribute('fill', '#0f172a');
-        wizGroup.appendChild(eye);
-
-        const hatBrim = document.createElementNS(svgNS, 'ellipse');
-        hatBrim.setAttribute('cx', '88');
-        hatBrim.setAttribute('cy', '21');
-        hatBrim.setAttribute('rx', '15');
-        hatBrim.setAttribute('ry', '3.5');
-        hatBrim.setAttribute('fill', '#1e1b4b');
-        wizGroup.appendChild(hatBrim);
-
-        const hatCone = document.createElementNS(svgNS, 'path');
-        hatCone.setAttribute('d', 'M 77 21 L 86 2 L 99 21 Z');
-        hatCone.setAttribute('fill', '#1e1b4b');
-        wizGroup.appendChild(hatCone);
-
-        const arm = document.createElementNS(svgNS, 'path');
-        arm.setAttribute('d', 'M 94 42 L 114 39');
-        arm.setAttribute('stroke', '#111827');
-        arm.setAttribute('stroke-width', '5');
-        arm.setAttribute('stroke-linecap', 'round');
-        wizGroup.appendChild(arm);
-
-        const wand = document.createElementNS(svgNS, 'line');
-        wand.setAttribute('x1', '114');
-        wand.setAttribute('y1', '39');
-        wand.setAttribute('x2', '132');
-        wand.setAttribute('y2', '33');
-        wand.setAttribute('stroke', '#f59e0b');
-        wand.setAttribute('stroke-width', '2.5');
-        wand.setAttribute('stroke-linecap', 'round');
-        wizGroup.appendChild(wand);
-
-        const wandGlow = document.createElementNS(svgNS, 'circle');
-        wandGlow.setAttribute('cx', '134');
-        wandGlow.setAttribute('cy', '32.5');
-        wandGlow.setAttribute('r', '4.2');
-        wandGlow.setAttribute('fill', '#fde047');
-        wizGroup.appendChild(wandGlow);
-
-        svg.appendChild(broomGroup);
-        svg.appendChild(wizGroup);
-        return svg;
-      }
-
-      function startBroomstickWizard() {
-        if (!actorLayer) return;
-        actorLayer.innerHTML = '';
-
-        const wrap = document.createElement('div');
-        wrap.style.position = 'absolute';
-        wrap.style.left = '0';
-        wrap.style.top = '0';
-        wrap.style.willChange = 'transform';
-        wrap.appendChild(buildBroomstickWizardSvg());
-        actorLayer.appendChild(wrap);
-
-        const startMs = performance.now();
-        function frame(now) {
-          if (currentRealm !== 'hp') return;
-          const t = (now - startMs) * 0.00055;
-          const w = window.innerWidth || 360;
-          const h = window.innerHeight || 640;
-
-          // Smooth figure-eight / sinusoidal flight path
-          const marginX = Math.min(110, w * 0.16);
-          const minY = Math.max(70, h * 0.14);
-          const maxY = Math.min(h - 150, h * 0.64);
-
-          const x = w * 0.5 + Math.cos(t * Math.PI * 2) * (w * 0.5 - marginX);
-          const y = (minY + maxY) * 0.5 + Math.sin(t * Math.PI * 4) * ((maxY - minY) * 0.45);
-
-          const vx = -Math.sin(t * Math.PI * 2);
-          const vy = Math.cos(t * Math.PI * 4) * 1.4;
-          const bankDeg = Math.max(-22, Math.min(22, vy * 14));
-          const scaleX = vx >= 0 ? 1 : -1;
-
-          wrap.style.transform = `translate(${(x - 90).toFixed(1)}px, ${(y - 55).toFixed(1)}px) scaleX(${scaleX}) rotate(${bankDeg.toFixed(1)}deg)`;
-
-          if (now - lastSparkTime > 95) {
-            lastSparkTime = now;
-            const sparkColor = Math.random() > 0.45 ? '#fde047' : '#34d399';
-            spawnParticle(
-              x + scaleX * 42,
-              y - 20,
-              sparkColor,
-              3 + Math.random() * 2.5,
-              -scaleX * (18 + Math.random() * 22),
-              (Math.random() - 0.5) * 26,
-              750
-            );
-          }
-
-          actorRafId = requestAnimationFrame(frame);
-        }
-
-        actorRafId = requestAnimationFrame(frame);
-      }
-
-      function buildDemogorgonSvg() {
-        const svgNS = 'http://www.w3.org/2000/svg';
-        const svg = document.createElementNS(svgNS, 'svg');
-        svg.setAttribute('viewBox', '0 0 190 95');
-        svg.setAttribute('width', '190');
-        svg.setAttribute('height', '95');
-        svg.style.overflow = 'visible';
-
-        // Back legs
-        const backLegL = document.createElementNS(svgNS, 'path');
-        backLegL.setAttribute('d', 'M 54 58 L 40 76 L 46 88');
-        backLegL.setAttribute('stroke', '#3f1d2b');
-        backLegL.setAttribute('stroke-width', '6.5');
-        backLegL.setAttribute('stroke-linecap', 'round');
-        backLegL.setAttribute('stroke-linejoin', 'round');
-        backLegL.setAttribute('fill', 'none');
-        svg.appendChild(backLegL);
-
-        const backLegR = document.createElementNS(svgNS, 'path');
-        backLegR.setAttribute('d', 'M 66 58 L 56 76 L 62 88');
-        backLegR.setAttribute('stroke', '#4c1d2e');
-        backLegR.setAttribute('stroke-width', '6.5');
-        backLegR.setAttribute('stroke-linecap', 'round');
-        backLegR.setAttribute('stroke-linejoin', 'round');
-        backLegR.setAttribute('fill', 'none');
-        svg.appendChild(backLegR);
-
-        // Torso
-        const torso = document.createElementNS(svgNS, 'path');
-        torso.setAttribute('d', 'M 44 52 Q 82 40 124 46 Q 112 66 52 64 Z');
-        torso.setAttribute('fill', '#581c2e');
-        torso.setAttribute('stroke', '#9f1239');
-        torso.setAttribute('stroke-width', '1.4');
-        svg.appendChild(torso);
-
-        // Front crawling arms/legs
-        const frontArmL = document.createElementNS(svgNS, 'path');
-        frontArmL.setAttribute('d', 'M 108 54 L 128 72 L 140 88');
-        frontArmL.setAttribute('stroke', '#7f1d2d');
-        frontArmL.setAttribute('stroke-width', '6');
-        frontArmL.setAttribute('stroke-linecap', 'round');
-        frontArmL.setAttribute('stroke-linejoin', 'round');
-        frontArmL.setAttribute('fill', 'none');
-        svg.appendChild(frontArmL);
-
-        const frontArmR = document.createElementNS(svgNS, 'path');
-        frontArmR.setAttribute('d', 'M 118 52 L 138 70 L 150 88');
-        frontArmR.setAttribute('stroke', '#9f1239');
-        frontArmR.setAttribute('stroke-width', '6');
-        frontArmR.setAttribute('stroke-linecap', 'round');
-        frontArmR.setAttribute('stroke-linejoin', 'round');
-        frontArmR.setAttribute('fill', 'none');
-        svg.appendChild(frontArmR);
-
-        // Articulated petal head group
-        const headGroup = document.createElementNS(svgNS, 'g');
-        headGroup.setAttribute('transform', 'translate(132, 42)');
-
-        const petals = [];
-        const angles = [-52, -24, 0, 24, 52];
-        angles.forEach((deg) => {
-          const petal = document.createElementNS(svgNS, 'path');
-          petal.setAttribute('d', 'M 0 0 L 22 -6 L 28 0 L 22 6 Z');
-          petal.setAttribute('fill', '#be123c');
-          petal.setAttribute('stroke', '#fda4af');
-          petal.setAttribute('stroke-width', '1');
-          petal.setAttribute('transform', `rotate(${deg})`);
-          headGroup.appendChild(petal);
-          petals.push({ el: petal, baseDeg: deg });
-        });
-
-        const maw = document.createElementNS(svgNS, 'circle');
-        maw.setAttribute('cx', '5');
-        maw.setAttribute('cy', '0');
-        maw.setAttribute('r', '6');
-        maw.setAttribute('fill', '#2a0812');
-        headGroup.appendChild(maw);
-
-        svg.appendChild(headGroup);
-
-        return { svg, backLegL, backLegR, frontArmL, frontArmR, petals };
-      }
-
-      function startCrawlingDemogorgon() {
-        if (!actorLayer) return;
-        actorLayer.innerHTML = '';
-
-        const rig = buildDemogorgonSvg();
-        const wrap = document.createElement('div');
-        wrap.style.position = 'absolute';
-        wrap.style.left = '0';
-        wrap.style.bottom = '6px';
-        wrap.style.willChange = 'transform';
-        wrap.appendChild(rig.svg);
-        actorLayer.appendChild(wrap);
-
-        const startMs = performance.now();
-        function frame(now) {
-          if (currentRealm !== 'upside') return;
-          const elapsedSec = (now - startMs) * 0.001;
-          const w = window.innerWidth || 360;
-
-          // Crawl back and forth along bottom edge
-          const span = Math.max(120, w - 195);
-          const pingPong = 0.5 - 0.5 * Math.cos(elapsedSec * 0.34);
-          const dir = Math.sin(elapsedSec * 0.34) >= 0 ? 1 : -1;
-          const x = pingPong * span;
-          const stride = Math.sin(elapsedSec * 11);
-          const bob = Math.abs(Math.cos(elapsedSec * 11)) * -4;
-
-          wrap.style.transform = `translate(${x.toFixed(1)}px, ${bob.toFixed(1)}px) scaleX(${dir})`;
-
-          // Stride kinematics
-          rig.frontArmL.setAttribute('d', `M 108 54 L ${128 + stride * 10} 72 L ${140 + stride * 14} 88`);
-          rig.frontArmR.setAttribute('d', `M 118 52 L ${138 - stride * 10} 70 L ${150 - stride * 14} 88`);
-          rig.backLegL.setAttribute('d', `M 54 58 L ${40 - stride * 9} 76 L ${46 - stride * 12} 88`);
-          rig.backLegR.setAttribute('d', `M 66 58 L ${56 + stride * 9} 76 L ${62 + stride * 12} 88`);
-
-          // Petal head flare
-          const flare = Math.sin(elapsedSec * 4.5) * 8;
-          rig.petals.forEach((p) => {
-            const sign = p.baseDeg === 0 ? 0 : Math.sign(p.baseDeg);
-            p.el.setAttribute('transform', `rotate(${(p.baseDeg + sign * flare).toFixed(1)})`);
-          });
-
-          // Upside Down ash/spores
-          if (now - lastSporeTime > 120) {
-            lastSporeTime = now;
-            spawnParticle(
-              Math.random() * w,
-              (window.innerHeight || 640) - 10,
-              Math.random() > 0.35 ? '#cbd5e1' : '#f87171',
-              2.5 + Math.random() * 3,
-              (Math.random() - 0.5) * 20,
-              -(38 + Math.random() * 44),
-              1800
-            );
-          }
-
-          actorRafId = requestAnimationFrame(frame);
-        }
-
-        actorRafId = requestAnimationFrame(frame);
-      }
-
-      /* ===================================================================
-         REALM SWITCHING & RESET
-         =================================================================== */
-      function highlightRealmCard(realmKey) {
-        [cardSpider, cardHP, cardUpside].forEach((c) => c && c.classList.remove('is-active'));
-        if (realmKey === 'spidey' && cardSpider) cardSpider.classList.add('is-active');
-        if (realmKey === 'hp' && cardHP) cardHP.classList.add('is-active');
-        if (realmKey === 'upside' && cardUpside) cardUpside.classList.add('is-active');
-      }
-
-      function setRealm(realmKey, labelText, toastMsg) {
-        if (actorRafId !== null) {
-          cancelAnimationFrame(actorRafId);
-          actorRafId = null;
-        }
-        if (actorLayer) actorLayer.innerHTML = '';
-        if (realmParticles) realmParticles.innerHTML = '';
-
-        body.classList.remove('realm-spidey', 'realm-hp', 'realm-upside');
-
-        if (currentRealm === realmKey) {
-          currentRealm = null;
-          highlightRealmCard(null);
-          clearAllWebs();
-          if (realmLabel) realmLabel.textContent = 'Realm: Default Lab';
-          if (resetRealmBtn) resetRealmBtn.style.display = 'none';
-          if (spinWebBtn) spinWebBtn.style.display = 'none';
-          if (clearWebsBtn) clearWebsBtn.style.display = 'none';
-          showToast('↩️ Returned to Default Lab.');
+      document.addEventListener("click", (evt) => {
+        if (!spideyActive || activeRealm !== null) return;
+        const target = evt.target;
+        if (!(target instanceof Element)) return;
+        if (
+          target.closest("button, a, input, textarea, select, .card, #hero-card, .sprint-panel, #toast-stack, #world-portal")
+        ) {
           return;
         }
-
-        currentRealm = realmKey;
-        highlightRealmCard(realmKey);
-        if (realmLabel) realmLabel.textContent = `Realm: ${labelText}`;
-        if (resetRealmBtn) resetRealmBtn.style.display = 'inline-flex';
-
-        if (realmKey === 'spidey') {
-          body.classList.add('realm-spidey');
-          if (spinWebBtn) spinWebBtn.style.display = 'inline-flex';
-          if (clearWebsBtn) clearWebsBtn.style.display = 'inline-flex';
-          const w = window.innerWidth || 360;
-          const h = window.innerHeight || 640;
-          setTimeout(() => shootWebAt(w * 0.34, h * 0.32), 60);
-          setTimeout(() => shootWebAt(w * 0.7, h * 0.54), 220);
-        } else {
-          clearAllWebs();
-          if (spinWebBtn) spinWebBtn.style.display = 'none';
-          if (clearWebsBtn) clearWebsBtn.style.display = 'none';
-        }
-
-        if (realmKey === 'hp') {
-          body.classList.add('realm-hp');
-          startBroomstickWizard();
-        } else if (realmKey === 'upside') {
-          body.classList.add('realm-upside');
-          startCrawlingDemogorgon();
-        }
-
-        if (toastMsg) showToast(toastMsg);
-      }
-
-      if (resetRealmBtn) {
-        resetRealmBtn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          if (currentRealm) {
-            setRealm(currentRealm, '', '');
-          }
-        });
-      }
-
-      /* ===================================================================
-         LOADOUT CARDS, SYNTH PADS & DODGING JERRY
-         =================================================================== */
-      if (cardSpider) {
-        cardSpider.addEventListener('click', (e) => {
-          e.stopPropagation();
-          setRealm('spidey', 'Spider-Man Webs', '🕸️ Spider-Man realm active! Tap anywhere or press Spin Web.');
-        });
-      }
-
-      if (cardHP) {
-        cardHP.addEventListener('click', (e) => {
-          e.stopPropagation();
-          setRealm('hp', 'Hogwarts Skies', '🧹 Broomstick wizard soaring across the night sky!');
-        });
-      }
-
-      if (cardUpside) {
-        cardUpside.addEventListener('click', (e) => {
-          e.stopPropagation();
-          setRealm('upside', 'The Upside Down', '👾 Welcome to The Upside Down—watch your step!');
-        });
-      }
-
-      if (cardMusic) {
-        cardMusic.addEventListener('click', (e) => {
-          e.stopPropagation();
-          toggleGroove();
-        });
-      }
-
-      if (toggleGrooveBtn) {
-        toggleGrooveBtn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          toggleGroove();
-        });
-      }
-
-      document.querySelectorAll('.pad-btn').forEach((btn) => {
-        btn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          const freq = parseFloat(btn.getAttribute('data-note') || '440');
-          const label = btn.getAttribute('data-label') || 'Note';
-          playTone(freq, 0.25, 'triangle', 0.085);
-          showToast(`🎶 Played ${label} (${Math.round(freq)} Hz)`);
-        });
+        createWebAt(evt.clientX, evt.clientY);
+        realmAudio.cueWebShot();
+        realmAudio.start("spidey");
+        showToast("🕸️ Shot silk web!");
       });
 
-      if (cardShaun) {
-        cardShaun.addEventListener('click', (e) => {
-          e.stopPropagation();
-          playTone(392, 0.14, 'sine', 0.07);
-          setTimeout(() => playTone(349.23, 0.18, 'sine', 0.07), 130);
-          showToast('🐑 Baa! Shaun & the flock just refactored your C# edge cases.');
-        });
-      }
+      document.addEventListener("keydown", (evt) => {
+        if (evt.key === "Escape" && portalEl.classList.contains("open")) {
+          evt.preventDefault();
+          resetToBio("↩ Returned to Bio.");
+        }
+      });
 
-      if (cardPanther) {
-        cardPanther.addEventListener('click', (e) => {
-          e.stopPropagation();
-          playTone(311.13, 0.15, 'sine', 0.06);
-          setTimeout(() => playTone(329.63, 0.15, 'sine', 0.06), 160);
-          setTimeout(() => playTone(369.99, 0.22, 'sine', 0.06), 320);
-          showToast('🐾 Pink Panther mode: tiptoeing silently past regressions...');
-        });
-      }
+      portalExitBtn.addEventListener("click", () => {
+        realmAudio.cueReset();
+        resetToBio("↩ Returned to Bio.");
+      });
 
-      function moveJerryAway() {
-        if (!chaseArena || !dodgeJerryBtn) return;
-        const arenaRect = chaseArena.getBoundingClientRect();
-        const btnW = dodgeJerryBtn.offsetWidth || 110;
-        const btnH = dodgeJerryBtn.offsetHeight || 42;
-        const padX = Math.min(40, arenaRect.width * 0.1);
-        const padY = 26;
+      resetBtn.addEventListener("click", () => {
+        realmAudio.cueReset();
+        resetToBio("↺ Reset Realms.");
+      });
 
-        const maxLeft = Math.max(btnW * 0.5 + padX, arenaRect.width - btnW * 0.5 - padX);
-        const maxTop = Math.max(btnH * 0.5 + padY, arenaRect.height - btnH * 0.5 - 12);
+      // Top Bar Lumos / Nox Toggle (#theme-toggle-btn)
+      themeToggleBtn.addEventListener("click", () => {
+        const nextWhiteMode = !htmlEl.classList.contains("nox");
+        htmlEl.classList.toggle("nox", nextWhiteMode);
+        themeToggleBtn.setAttribute("aria-pressed", String(nextWhiteMode));
+        themeToggleLabel.textContent = nextWhiteMode ? "🪄 Nox" : "🪄 Lumos";
+        realmAudio.stop();
+        realmAudio.cueWand(nextWhiteMode);
+        showToast(nextWhiteMode ? "🪄 Nox — White mode active." : "🪄 Lumos — Black night mode active.");
+      });
 
-        const nextX = btnW * 0.5 + padX + Math.random() * Math.max(10, maxLeft - (btnW * 0.5 + padX));
-        const nextY = btnH * 0.5 + padY + Math.random() * Math.max(10, maxTop - (btnH * 0.5 + padY));
-
-        dodgeJerryBtn.style.left = `${nextX.toFixed(0)}px`;
-        dodgeJerryBtn.style.top = `${nextY.toFixed(0)}px`;
-      }
-
-      if (cardTomJerry) {
-        cardTomJerry.addEventListener('click', (e) => {
-          e.stopPropagation();
-          moveJerryAway();
-          playTone(523.25, 0.12, 'square', 0.04);
-          showToast('🧀 Tom missed again! Jerry bolted across the arena.');
-        });
-      }
-
-      if (dodgeJerryBtn) {
-        dodgeJerryBtn.addEventListener('pointerenter', () => {
-          moveJerryAway();
-        });
-        dodgeJerryBtn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          playTone(659.25, 0.18, 'triangle', 0.08);
-          showToast('🧀 You caught Jerry! (For 0.4 seconds before he slipped out.)');
-          moveJerryAway();
-        });
-      }
-
-      /* ===================================================================
-         20-SECOND MULTIVERSE TAP MINI-GAME
-         =================================================================== */
-      const gameTargets = [
-        { icon: '🕸️', name: 'Web', msg: '🕸️ Thwip! Web caught!' },
-        { icon: '⚡', name: 'Wand', msg: '⚡ Expecto Patro-compile!' },
-        { icon: '🐑', name: 'Shaun', msg: '🐑 Shaun approved that commit!' },
-        { icon: '🧀', name: 'Jerry', msg: '🧀 Snagged Jerry’s cheese!' },
-        { icon: '🧇', name: 'Eggo', msg: '🧇 Friends don’t ship broken builds!' },
-        { icon: '🎵', name: 'Beat', msg: '🎵 Dropped a clean synth bar!' }
-      ];
-
-      let gameActive = false;
-      let gameScore = 0;
-      let gameBest = 0;
-      let timeLeft = 20;
-      let countdownId = null;
-      let spawnId = null;
+      // 20-Second Tap Sprint Mini-Game with localStorage Best Score Persistence
+      const SPRINT_LABELS = ["🕸️ Web", "🧹 Snitch", "🧇 Eleven", "🎨 Toon", "⚡ Spark"];
+      let sprintRunning = false;
+      let sprintRemaining = 20;
+      let sprintScore = 0;
+      let sprintBest = 0;
+      let sprintIntervalId = null;
 
       try {
-        const savedBest = localStorage.getItem('multiverse_tap_best_v1');
-        if (savedBest && !Number.isNaN(parseInt(savedBest, 10))) {
-          gameBest = parseInt(savedBest, 10);
-          if (gameBestEl) gameBestEl.textContent = String(gameBest);
-        }
-      } catch (_) {}
-
-      function clearGameTimers() {
-        if (countdownId) {
-          clearInterval(countdownId);
-          countdownId = null;
-        }
-        if (spawnId) {
-          clearInterval(spawnId);
-          spawnId = null;
-        }
-      }
-
-      function spawnTargetBadge() {
-        if (!gameActive || !gameStage) return;
-        if (gameStage.childElementCount >= 5) {
-          gameStage.firstElementChild?.remove();
-        }
-
-        const item = gameTargets[Math.floor(Math.random() * gameTargets.length)];
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'target-badge';
-        btn.textContent = `${item.icon} ${item.name}`;
-
-        const stageW = gameStage.clientWidth || 320;
-        const stageH = gameStage.clientHeight || 220;
-        const x = 52 + Math.random() * Math.max(40, stageW - 104);
-        const y = 34 + Math.random() * Math.max(40, stageH - 68);
-
-        btn.style.left = `${x.toFixed(0)}px`;
-        btn.style.top = `${y.toFixed(0)}px`;
-
-        btn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          if (!gameActive) return;
-          gameScore += 1;
-          if (gameScoreEl) gameScoreEl.textContent = String(gameScore);
-          if (gameScore > gameBest) {
-            gameBest = gameScore;
-            if (gameBestEl) gameBestEl.textContent = String(gameBest);
-            try {
-              localStorage.setItem('multiverse_tap_best_v1', String(gameBest));
-            } catch (_) {}
+        const storedBest = window.localStorage.getItem(BEST_STORAGE_KEY);
+        if (storedBest !== null) {
+          const parsed = parseInt(storedBest, 10);
+          if (!Number.isNaN(parsed) && parsed >= 0) {
+            sprintBest = parsed;
           }
-          playTone(520 + (gameScore % 8) * 45, 0.11, 'triangle', 0.06);
-          showToast(item.msg);
-          btn.remove();
-        });
+        }
+      } catch (_err) {
+        // Ignore storage read errors
+      }
+      sprintBestEl.textContent = `🏆 Best: ${sprintBest}`;
 
-        gameStage.appendChild(btn);
+      function renderSprintHud() {
+        sprintStatusEl.textContent = `⏱️ ${Math.max(0, sprintRemaining)}s • Score: ${sprintScore}`;
+        sprintBestEl.textContent = `🏆 Best: ${sprintBest}`;
+      }
 
-        setTimeout(() => {
-          if (btn.parentNode === gameStage) {
-            btn.remove();
+      function persistBest(val) {
+        if (val > sprintBest) {
+          sprintBest = val;
+          try {
+            window.localStorage.setItem(BEST_STORAGE_KEY, String(sprintBest));
+          } catch (_err) {
+            // Ignore storage write errors
           }
-        }, 1650);
+          renderSprintHud();
+        }
       }
 
-      function finishGame() {
-        gameActive = false;
-        clearGameTimers();
-        if (gameStage) gameStage.innerHTML = '';
-        if (startGameBtn) {
-          startGameBtn.disabled = false;
-          startGameBtn.textContent = '🔁 Play Again (20s)';
-        }
-        showToast(`🏁 Time’s up! Final score: ${gameScore} (Best: ${gameBest})`);
+      function moveSprintTarget() {
+        const pad = 14;
+        const maxX = Math.max(pad, sprintArena.clientWidth - sprintTapBtn.offsetWidth - pad);
+        const maxY = Math.max(pad, sprintArena.clientHeight - sprintTapBtn.offsetHeight - pad);
+        const x = Math.floor(pad + Math.random() * (maxX - pad + 1));
+        const y = Math.floor(pad + Math.random() * (maxY - pad + 1));
+        sprintTapBtn.style.left = `${x}px`;
+        sprintTapBtn.style.top = `${y}px`;
+        sprintTapBtn.textContent = SPRINT_LABELS[Math.floor(Math.random() * SPRINT_LABELS.length)];
       }
 
-      function startGame() {
-        clearGameTimers();
-        gameActive = true;
-        gameScore = 0;
-        timeLeft = 20;
-        if (gameScoreEl) gameScoreEl.textContent = '0';
-        if (gameTimerEl) gameTimerEl.textContent = '20';
-        if (gameStage) gameStage.innerHTML = '';
-        if (startGameBtn) {
-          startGameBtn.disabled = true;
-          startGameBtn.textContent = '⏳ Running...';
+      function clearSprintTimer() {
+        if (sprintIntervalId !== null) {
+          window.clearInterval(sprintIntervalId);
+          sprintIntervalId = null;
         }
+      }
 
-        showToast('🚀 20s Multiverse Tap Sprint started!');
-        spawnTargetBadge();
-        spawnId = setInterval(spawnTargetBadge, 620);
+      function startSprintGame() {
+        clearSprintTimer();
+        sprintRunning = true;
+        sprintRemaining = 20;
+        sprintScore = 0;
+        renderSprintHud();
+        moveSprintTarget();
+        realmAudio.chime(587.33, 0.12, "triangle");
+        showToast("⏱️ 20-second tap sprint started!");
 
-        countdownId = setInterval(() => {
-          timeLeft -= 1;
-          if (gameTimerEl) gameTimerEl.textContent = String(Math.max(0, timeLeft));
-          if (timeLeft <= 0) {
-            finishGame();
+        sprintIntervalId = window.setInterval(() => {
+          sprintRemaining -= 1;
+          renderSprintHud();
+          if (sprintRemaining <= 0) {
+            clearSprintTimer();
+            sprintRunning = false;
+            persistBest(sprintScore);
+            renderSprintHud();
+            sprintTapBtn.textContent = "▶ Play Again";
+            realmAudio.chime(783.99, 0.18, "sine");
+            showToast(`🏁 Sprint complete! Score: ${sprintScore} • Best: ${sprintBest}`);
           }
         }, 1000);
       }
 
-      if (startGameBtn) {
-        startGameBtn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          startGame();
-        });
-      }
+      sprintBtn.addEventListener("click", startSprintGame);
 
-      /* ===================================================================
-         MISCHIEF MANAGED ACTION
-         =================================================================== */
-      if (mischiefBtn) {
-        mischiefBtn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          if (currentRealm) {
-            setRealm(currentRealm, '', '');
-          }
-          stopGroove();
-          gameActive = false;
-          clearGameTimers();
-          if (gameStage) gameStage.innerHTML = '';
-          if (startGameBtn) {
-            startGameBtn.disabled = false;
-            startGameBtn.textContent = '🚀 Start 20s Sprint';
-          }
-          playTone(587.33, 0.16, 'sine', 0.07);
-          setTimeout(() => playTone(783.99, 0.24, 'sine', 0.07), 120);
-          showToast('✨ Mischief managed! Realms & synth cleanly reset.');
-        });
-      }
-    });
+      sprintTapBtn.addEventListener("click", () => {
+        if (!sprintRunning) {
+          startSprintGame();
+          return;
+        }
+        sprintScore += 1;
+        persistBest(sprintScore);
+        renderSprintHud();
+        realmAudio.chime(440 + Math.min(460, sprintScore * 15), 0.08, "sine");
+        moveSprintTarget();
+      });
+
+      window.addEventListener("beforeunload", () => {
+        clearSprintTimer();
+        realmAudio.stop();
+      });
+
+      moveSprintTarget();
+      renderSprintHud();
+      syncVisualState();
+    })();
   </script>
 </body>
 </html>
+```
