@@ -622,14 +622,14 @@
     </div>
 
     <section class="grid" aria-label="Fun Verse Realms">
-      <!-- Osborn Lab (#card-spidey) -->
+      <!-- Oscorp Lab (#card-spidey) -->
       <article class="card" id="card-spidey" data-realm="spidey" tabindex="0" role="button" aria-pressed="false">
         <div>
           <div class="card-top">
             <span class="card-emoji" aria-hidden="true">🕸️</span>
-            <span class="tag-pill">Osborn Lab</span>
+            <span class="tag-pill">Oscorp Lab</span>
           </div>
-          <h3 class="card-title">Osborn Lab</h3>
+          <h3 class="card-title">Oscorp Lab</h3>
           <p class="card-desc">Shoot silk webs right here</p>
         </div>
         <div class="card-actions">
@@ -710,7 +710,7 @@
       const themeToggleLabel = document.getElementById("theme-toggle-label");
       const resetBtn = document.getElementById("reset-btn");
 
-      // Realm cards & Osborn Lab controls
+      // Realm cards & Oscorp Lab controls
       const spideyCard = document.getElementById("card-spidey");
       const hpCard = document.getElementById("card-hp");
       const udCard = document.getElementById("card-st");
@@ -759,7 +759,7 @@
         reducedMotionQuery.addListener(handleMotionChange);
       }
 
-      // Active realm & Osborn Lab state
+      // Active realm & Oscorp Lab state
       let activeRealm = null; // null | "hogwarts" | "upside" | "cartoons"
       let spideyActive = false;
       let lastFocusedElement = null;
@@ -2200,7 +2200,7 @@
           card: toonCard,
           kicker: "90's Cartoon World • Live Scene",
           title: "90's Cartoon World",
-          happening: "Pink Panther painting across the screen with a pink paint roller, Tom and Jerry as always trying to catch each other, and Shaun the Sheep walking, chilling/resting ('z z Z'), and walking again."
+          happening: "Pink Panther busy painting the wall pink, Tom and Jerry as always trying to catch each other, and Shaun the Sheep chilling/resting ('z z Z')."
         }
       };
 
@@ -2261,7 +2261,7 @@
         createWebAt(tx, ty);
         realmAudio.cueWebShot();
         realmAudio.start("spidey");
-        showToast("🕸️ Shot silk web in Osborn Lab!");
+        showToast("🕸️ Shot silk web in Oscorp Lab!");
       }
 
       function resetToBio(toastText = "↩ Returned to Bio.") {
